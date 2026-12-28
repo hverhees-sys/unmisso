@@ -10,6 +10,18 @@ De website van Unmisso. Alles in de map `public` komt live op https://unmisso.co
 - `wrangler.jsonc` vertelt Cloudflare welke map de site is. De naam in dat bestand moet gelijk blijven aan de naam van de Worker.
 - Zodra deze repository in Cloudflare aan de Worker is gekoppeld (Settings, Builds), komt elke wijziging op de branch `main` vanzelf live.
 
+## Korte links voor de sms
+
+`unmisso.com/jansen` stuurt door naar de WhatsApp van die ondernemer. Zo voeg je er een toe:
+
+1. Open in Cloudflare de Worker `unmisso` en ga naar Settings, Variables and Secrets.
+2. Voeg een variabele toe van het type **Secret**, met als naam `LINK_JANSEN` en als waarde het WhatsApp-nummer, bijvoorbeeld `31612345678`.
+3. Klik op Deploy en open de link op je telefoon.
+
+- Heeft de naam een streepje, gebruik dan een laag streepje: `/jansen-bouw` hoort bij `LINK_JANSEN_BOUW`.
+- Kies altijd Secret. Een gewone variabele (Text) verdwijnt bij de volgende publicatie.
+- Zet nummers nooit in deze repository, want die is openbaar.
+
 ## Aanmelden is tijdelijk via e-mail
 
 - **Direct starten** (drie knoppen) opent een mail aan hallo@unmisso.com, met regels voor bedrijfsnaam, telefoonnummer en provider. Onderin verschijnt een melding voor wie geen mailprogramma heeft.
