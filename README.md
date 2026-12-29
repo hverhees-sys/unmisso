@@ -12,14 +12,9 @@ De website van Unmisso. Alles in de map `public` komt live op https://unmisso.co
 
 ## Korte links voor de sms
 
-`unmisso.com/jansen` stuurt door naar de WhatsApp van die ondernemer. Zo voeg je er een toe:
+`unmisso.com/jansen` stuurt door naar de WhatsApp van die ondernemer. De nummers staan in de database van Unmisso, niet hier. De Worker `unmisso-kern` zoekt ze op.
 
-1. Open in Cloudflare de Worker `unmisso` en ga naar Settings, Variables and Secrets.
-2. Voeg een variabele toe van het type **Secret**, met als naam `LINK_JANSEN` en als waarde het WhatsApp-nummer, bijvoorbeeld `31612345678`.
-3. Klik op Deploy en open de link op je telefoon.
-
-- Heeft de naam een streepje, gebruik dan een laag streepje: `/jansen-bouw` hoort bij `LINK_JANSEN_BOUW`.
-- Kies altijd Secret. Een gewone variabele (Text) verdwijnt bij de volgende publicatie.
+- Oude links die nog als geheim in Cloudflare staan (`LINK_JANSEN`), blijven werken zolang de naam niet in de database staat.
 - Zet nummers nooit in deze repository, want die is openbaar.
 
 ## Aanmelden is tijdelijk via e-mail

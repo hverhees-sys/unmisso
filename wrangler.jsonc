@@ -13,5 +13,8 @@
     // De Worker kijkt eerst mee, zodat hij de andere domeinen kan doorverwijzen
     "run_worker_first": true
   },
+  // Interne koppeling met de database voor de korte links (unmisso.com/naam).
+  // De Worker unmisso-kern moet bestaan, anders mislukt het publiceren.
+  "services": [{ "binding": "LINKS", "service": "unmisso-kern", "entrypoint": "Links" }],
   "observability": { "enabled": true }
 }

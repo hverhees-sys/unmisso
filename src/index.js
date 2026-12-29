@@ -15,15 +15,22 @@ const HOOFDDOMEIN = 'unmisso.com';
 /**
  * Zoekt de WhatsApp-link bij een pad als /jansen, of geeft null.
  *
- * Het nummer staat als geheim in Cloudflare (LINK_JANSEN), niet in deze code:
- * de repository is openbaar. Een streepje in de naam wordt een laag streepje,
- * dus /jansen-bouw hoort bij LINK_JANSEN_BOUW.
+ * Het nummer staat nooit in deze code: de repository is openbaar. Het komt uit
+ * de database, via de interne koppeling LINKS. Staat de naam daar niet in, dan
+ * telt het oude geheim in Cloudflare nog: /jansen-bouw hoort bij LINK_JANSEN_BOUW.
  */
-function whatsappLink(pad, env) {
+async function whatsappLink(pad, env) {
   const naam = pad.match(/^\/([a-z0-9-]{1,40})\/?$/i)?.[1];
   if (!naam) return null;
 
-  const waarde = env['LINK_' + naam.toUpperCase().replaceAll('-', '_')];
+  let waarde = null;
+  try {
+    waarde = await env.LINKS.whatsapp(naam.toLowerCase());
+  } catch (fout) {
+    // Storing in de database: de rest van de site moet blijven werken.
+    console.error('Link niet opgezocht: ' + fout.message);
+  }
+  waarde ??= env['LINK_' + naam.toUpperCase().replaceAll('-', '_')];
   if (typeof waarde !== 'string') return null;
 
   // 06 12345678 en +31 6 12345678 worden allebei 31612345678.
@@ -42,7 +49,7 @@ export default {
       return Response.redirect('https://' + HOOFDDOMEIN + url.pathname + url.search, 301);
     }
 
-    const link = whatsappLink(url.pathname, env);
+    const link = await whatsappLink(url.pathname, env);
     if (link) {
       // Tijdelijk (302) en niet bewaren, zodat een nieuw nummer meteen werkt.
       return new Response(null, {
