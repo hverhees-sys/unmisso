@@ -1,14 +1,14 @@
-# Unmisso, website
+# Unmisso website
 
-De website van Unmisso. Alles in de map `public` komt live op https://unmisso.com.
+The Unmisso website. Everything in the `public` folder goes live on https://unmisso.com. The texts on the site are Dutch, because customers read them.
 
-## Zo werkt het
+## How it works
 
-- De site is één pagina: `public/index.html`. Daarnaast zijn er `privacy.html` en `404.html`.
-- De site draait bij Cloudflare als Worker `unmisso`. Er is geen build-stap: de map `public` wordt geplaatst zoals hij is.
-- `src/index.js` kijkt bij elk bezoek eerst mee en stuurt www, andere domeinen en onbeveiligde bezoeken (http) door naar https://unmisso.com.
-- `wrangler.jsonc` vertelt Cloudflare welke map de site is. De naam in dat bestand moet gelijk blijven aan de naam van de Worker.
-- Zodra deze repository in Cloudflare aan de Worker is gekoppeld (Settings, Builds), komt elke wijziging op de branch `main` vanzelf live.
+- The site is one page: `public/index.html`. There are also `privacy.html` and `404.html`.
+- The site runs on Cloudflare as the Worker `unmisso`. There is no build step: the `public` folder is deployed as it is.
+- `src/index.js` looks at every visit first and redirects www, other domains and insecure visits (http) to https://unmisso.com.
+- `wrangler.jsonc` tells Cloudflare which folder the site is. The name in that file must stay equal to the name of the Worker.
+- This repository is connected to the Worker in Cloudflare (Settings, Builds), so every change on the `main` branch goes live automatically.
 
 ## Korte links voor de sms
 
@@ -22,26 +22,26 @@ De website van Unmisso. Alles in de map `public` komt live op https://unmisso.co
 - Kies altijd Secret. Een gewone variabele (Text) verdwijnt bij de volgende publicatie.
 - Zet nummers nooit in deze repository, want die is openbaar.
 
-## Aanmelden is tijdelijk via e-mail
+## Signing up temporarily goes by email
 
-- **Direct starten** (drie knoppen) opent een mail aan hallo@unmisso.com, met regels voor bedrijfsnaam, telefoonnummer en provider. Onderin verschijnt een melding voor wie geen mailprogramma heeft.
-- **Ontvang een appje** zet het ingevulde 06-nummer ook in een mail. Het appje stuur je daarna zelf.
-- De site slaat niets op. Komt er een echt formulier, pas dan ook `privacy.html` en de regel `Content-Security-Policy` in `public/_headers` aan.
-- Het ontwerp van de echte aanmeldstappen (nummer, bedrijf, aanzetten, proefoproep, betalen) staat op het Claude-canvas "Unmisso website".
+- **Direct starten** (three buttons) opens an email to hallo@unmisso.com, with lines for company name, phone number and provider. A notice appears at the bottom for people without an email program.
+- **Ontvang een appje** also puts the entered mobile number in an email. You then send the WhatsApp message yourself.
+- The site stores nothing. When a real form is added, also update `privacy.html` and the `Content-Security-Policy` line in `public/_headers`.
+- The design of the real sign-up steps (number, company, switching on, test call, payment) is on the Claude canvas "Unmisso website".
 
-## Domein en e-mail
+## Domain and email
 
-- unmisso.com is het hoofddomein. www.unmisso.com verwijst daarnaar door. Beide moeten in Cloudflare als Custom Domain aan de Worker hangen.
-- Alle mail aan @unmisso.com komt binnen via Email Routing in Cloudflare, met een catch-all.
+- unmisso.com is the main domain. www.unmisso.com redirects to it. Both must be attached to the Worker in Cloudflare as a Custom Domain.
+- All mail to @unmisso.com arrives through Email Routing in Cloudflare, with a catch-all.
 
-## Aanpassen
+## Making changes
 
-- **Prijs:** staat in `index.html` in het blok `id="prijs"` en in het voorbeeldappje in het blok `id="appje"`.
-- **Kleuren:** oranje `#FF5630`, bijna zwart `#1C1310`, lichtroze `#FFEFEA`. Groen `#25D366` is alleen voor WhatsApp.
-- **Deelplaatje:** `public/og.jpg` verschijnt als je de link deelt.
-- **82%:** komt uit onderzoek van Quo (2026). De bron staat onder het kader; verander je het cijfer, pas dan ook de bron aan.
+- **Price:** in `index.html`, in the block `id="prijs"` and in the example message in the block `id="appje"`.
+- **Colours:** orange `#FF5630`, near black `#1C1310`, light pink `#FFEFEA`. Green `#25D366` is only for WhatsApp.
+- **Share image:** `public/og.jpg` appears when you share the link.
+- **82%:** comes from research by Quo (2026). The source is below the box; if you change the figure, change the source too.
 
-## Goed om te weten
+## Good to know
 
-- De site laadt niets van buiten: geen externe lettertypen, geen trackers, geen cookies.
-- De lettertypen zijn Figtree en Instrument Sans (SIL Open Font License, zie `public/fonts/OFL.txt`).
+- The site loads nothing from outside: no external fonts, no trackers, no cookies.
+- The fonts are Figtree and Instrument Sans (SIL Open Font License, see `public/fonts/OFL.txt`).
