@@ -4,7 +4,7 @@ The Unmisso website. Everything in the `public` folder goes live on https://unmi
 
 ## How it works
 
-- The site is one page: `public/index.html`. There are also `privacy.html` and `404.html`.
+- The site is one page: `public/index.html`. There are also `instellen.html` (see Setup page), `privacy.html` and `404.html`.
 - The site runs on Cloudflare as the Worker `unmisso`. There is no build step: the `public` folder is deployed as it is.
 - `src/index.js` looks at every visit first and redirects www, other domains and insecure visits (http) to https://unmisso.com.
 - `wrangler.jsonc` tells Cloudflare which folder the site is. The name in that file must stay equal to the name of the Worker.
@@ -27,10 +27,19 @@ The Unmisso website. Everything in the `public` folder goes live on https://unmi
 - **Direct starten** (three links) opens WhatsApp to the Unmisso business number, with lines for company name, phone number and provider.
 - **App ons** and **Stuur ons een appje** open the same chat with a short question.
 - **Vraag? App ons** is the button at the bottom right of every page. On the home page it appears after scrolling down (`site.js`). It is a plain link, not a chatbot. A new page needs the same `.chat` link and style.
-- The number is in the `wa.me` links on all three pages, in the visible text of `index.html` and `privacy.html`, and in `scripts/check.mjs` as the only real mobile number that may be public. If it changes, change it everywhere.
+- The number is in the `wa.me` links on every page, in the visible text of `index.html` and `privacy.html`, and in `scripts/check.mjs` as the only real mobile number that may be public. If it changes, change it everywhere.
 - The email address stays in the footer and in `privacy.html`, for people without WhatsApp and because Dutch law (article 3:15d BW) names an email address among the contact details.
 - The site stores nothing. When a real form is added, also update `privacy.html` and the `Content-Security-Policy` line in `public/_headers`.
 - The design of the real sign-up steps (number, company, switching on, test call, payment) is on the Claude canvas "Unmisso website".
+
+## Setup page
+
+`unmisso.com/instellen` explains how a customer turns on Unmisso. The home page does not link to it and search engines skip it (`noindex`).
+
+- Send each customer a personal link with their own 085 number after the `#`: `unmisso.com/instellen#0851234567`. The codes are then ready to copy (`setup.js`). The part after `#` never reaches the server.
+- The three codes cover no answer (61), busy (67) and no coverage (62). The second set, with one asterisk, is for providers that need it on 4G or 5G.
+- Sources, checked on 29 December 2026: [KPN](https://www.kpn.com/service/ugs/doorschakelen-mobiel), [Odido](https://www.odido.nl/service/veelgestelde-vragen/hoe-kan-ik-telefoongesprekken-doorschakelen/000453052) and [Simyo](https://www.simyo.nl/klantenservice/vragen/hoe-werkt-doorschakelen-2490). Vodafone's own page could not be opened, so its codes come from other websites.
+- No customer may get the short link `instellen`, because it would replace this page.
 
 ## Domain and email
 
