@@ -7,11 +7,12 @@
  */
 
 const CM_URL = 'https://status.cm.com/api/v2/components.json';
-const MONEYBIRD_URL = 'https://status.moneybird.com/api/v1/status';
+const MONEYBIRD_URL = 'https://status.moneybird.com/api/v1/components';
 
-// The parts of CM.com that Unmisso uses, named as on status.cm.com.
-const CM_CALLS = ['Voice Platform - The Netherlands', "Voice API's", 'Voice Apps'];
+// The parts that Unmisso uses, named as on status.cm.com and status.moneybird.com.
+const CM_CALLS = ['Voice Platform - The Netherlands', "Voice API's"];
 const CM_TEXTS = ['Business Messaging API', 'SMS - High Priority', 'SMS - Regular'];
+const MONEYBIRD_APP = 'Moneybird applicatie';
 
 // From best to worst: a service is as good as its worst part.
 const STATES = ['works', 'unknown', 'maintenance', 'degraded', 'down'];
@@ -62,8 +63,8 @@ async function cmStates() {
 }
 
 async function moneybirdState() {
-  const { page } = await getJson(MONEYBIRD_URL);
-  return MONEYBIRD_STATES[page.state] ?? 'unknown';
+  const { components } = await getJson(MONEYBIRD_URL);
+  return MONEYBIRD_STATES[components.find((c) => c.name.trim() === MONEYBIRD_APP)?.state] ?? 'unknown';
 }
 
 async function linksState(env) {
