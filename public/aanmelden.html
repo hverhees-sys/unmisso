@@ -35,6 +35,8 @@ form{margin-top:32px}
 .field small{display:block;margin-top:6px;font-size:16px;color:#5E4F4A}
 .field input,.field select{box-sizing:border-box;width:100%;height:56px;padding:0 16px;border:2px solid #1C1310;border-radius:14px;background:#FFF;color:#1C1310;font:500 18px Figtree,sans-serif}
 .field [aria-invalid=true]{border-color:#C22E0C}.problem{margin:6px 0 0;color:#A82408;font-size:16px;font-weight:500}
+.link{display:flex;align-items:center;gap:8px;font-weight:500}.link input{flex:1;min-width:0}
+.suggestions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.suggestions button{min-height:44px;padding:0 16px;border:2px solid #1C1310;border-radius:14px;background:#FFF;color:#1C1310;font:500 16px Figtree,sans-serif;cursor:pointer}
 fieldset{margin:0 0 20px;padding:0;border:0}legend{margin-bottom:8px;padding:0;font-weight:700}
 .option,.terms{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
 .option{margin-bottom:10px;padding:16px;border:2px solid #D9CFCB;border-radius:16px}
@@ -74,6 +76,7 @@ p a.cta{text-decoration:none}
 <div class="field"><label for="zipcode">Postcode</label><input id="zipcode" name="zipcode" type="text" autocomplete="postal-code" required maxlength="7"></div>
 <div class="field"><label for="city">Plaats</label><input id="city" name="city" type="text" autocomplete="address-level2" required maxlength="60"></div>
 </div>
+<div class="field"><label for="slug">Jouw link</label><div class="link"><span>unmisso.com/</span><input id="slug" name="slug" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required maxlength="18" aria-describedby="slug-hint"></div><small id="slug-hint" aria-live="polite">Staat in de sms en opent jouw WhatsApp.</small><div class="suggestions" id="suggestions" hidden></div></div>
 <fieldset>
 <legend>Kies je abonnement</legend>
 <label class="option"><input type="radio" name="plan" value="six_months" checked><span><strong>Zonder setup fee</strong><span>6 maanden vast, daarna elke maand opzegbaar</span></span></label>
@@ -101,7 +104,7 @@ p a.cta{text-decoration:none}
 
 <section id="step-done" hidden>
 <h1 tabindex="-1">Welkom bij Unmisso</h1>
-<div class="card"><p>Jouw 085-nummer</p><p class="number" id="number"></p></div>
+<div class="card"><p>Jouw 085-nummer</p><p class="number" id="number"></p><p id="link"></p></div>
 <p>Zet Unmisso nu aan met één code op je telefoon.</p>
 <p><a class="cta" id="setup">Zet Unmisso aan</a></p>
 </section>

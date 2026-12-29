@@ -29,12 +29,12 @@ const MESSAGES = {
   address: 'Vul je straat en huisnummer in.',
 };
 
-function showProblem(input, message) {
+export function showProblem(input, message) {
   const id = `${input.id}-problem`;
   let problem = document.getElementById(id);
   if (!problem) {
     problem = Object.assign(document.createElement('p'), { id, className: 'problem' });
-    input.after(problem);
+    (input.closest('.link') ?? input).after(problem);
     input.setAttribute('aria-describedby', `${id} ${input.getAttribute('aria-describedby') ?? ''}`.trim());
   }
   problem.textContent = message;
@@ -47,7 +47,7 @@ function check(input) {
   const format = FORMATS[input.name];
   const tidy = value && format ? format(value) : value;
   if (tidy) input.value = tidy;
-  const empty = input.name === 'provider' ? 'Kies je provider.' : `Vul je ${input.labels[0].textContent.replace(/^Je /, '').replace(/^\p{Lu}(?=[\p{Ll}-])/u, (c) => c.toLowerCase())} in.`;
+  const empty = input.name === 'provider' ? 'Kies je provider.' : `Vul je ${input.labels[0].textContent.replace(/^(Je|Jouw) /, '').replace(/^\p{Lu}(?=[\p{Ll}-])/u, (c) => c.toLowerCase())} in.`;
   showProblem(input, tidy ? '' : value ? MESSAGES[input.name] : empty);
   return Boolean(tidy);
 }
