@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://unmisso.com/opzeggen">
+<title>Opzeggen | Unmisso</title>
+<meta name="description" content="Zeg Unmisso op.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(/fonts/figtree-400.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:500;font-display:swap;src:url(/fonts/figtree-500.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(/fonts/figtree-700.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:700;font-display:swap;src:url(/fonts/instrument-sans-700.woff2) format("woff2")}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;-webkit-font-smoothing:antialiased}
+h1:focus{outline:none}
+[hidden]{display:none !important}
+a{color:#1C1310;text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1C1310;outline-offset:3px}
+.page{max-width:680px;margin:0 auto;padding:36px 24px 112px;color:#1C1310;font:400 18px/1.55 Figtree,sans-serif}
+h1{margin:56px 0 16px;font-size:clamp(38px,6vw,60px);line-height:1.05;letter-spacing:-.035em}
+h2{margin:40px 0 12px;font-size:28px;line-height:1.2;letter-spacing:-.02em}
+p{margin:0 0 16px;color:#5E4F4A}p a,label a{text-decoration:underline}
+p strong{color:#1C1310}
+.intro{font-size:20px}
+form{margin-top:32px}
+.field{margin-bottom:20px}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 16px}
+.field label{display:block;margin-bottom:8px;font-weight:700}
+.field small{display:block;margin-top:6px;font-size:16px;color:#5E4F4A}
+.field input{box-sizing:border-box;width:100%;height:56px;padding:0 16px;border:2px solid #1C1310;border-radius:14px;background:#FFF;color:#1C1310;font:500 18px Figtree,sans-serif}
+fieldset{margin:0 0 20px;padding:0;border:0}legend{margin-bottom:8px;padding:0;font-weight:700}
+.option,.terms{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.option{margin-bottom:10px;padding:16px;border:2px solid #D9CFCB;border-radius:16px}
+.option:has(:checked){border-color:#FF5630;background:#FFEFEA}
+.option input,.terms input{flex:none;width:22px;height:22px;margin:3px 0 0;accent-color:#1C1310}
+.option strong,.option span span{display:block}.option span span{color:#5E4F4A}
+.terms{margin:24px 0}
+main>p:last-child{margin-top:24px}
+p a.cta{text-decoration:none}
+.cta{display:block;box-sizing:border-box;width:100%;min-height:58px;padding:0 24px;border:0;border-radius:14px;background:#FF5630;color:#1C1310;font:700 18px/58px Figtree,sans-serif;text-align:center;cursor:pointer}
+.cta:disabled{background:#F0EBE9;color:#75655F;cursor:default}
+.error{margin:16px 0 0;padding:14px 16px;border-radius:14px;background:#FFEFEA;color:#1C1310;font-weight:500}
+.card{margin:28px 0;padding:22px 24px;border-radius:20px;background:#FFEFEA}.card p:last-child{margin:0}
+.number{font-size:32px;font-weight:700;color:#1C1310}
+</style>
+<script src="/cancel.js" type="module"></script>
+</head>
+<body>
+<main class="page">
+<a href="/" aria-label="Unmisso, naar de website" style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-family: 'Instrument Sans', sans-serif; font-weight: 700; font-size: 40px; line-height: 44px; letter-spacing: -0.035em"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="#FF5630"></rect><path d="M16.5 23.25 H30.5 V56.25 a12.5 12.5 0 0 0 25 0 V44.25 H41.5 L62.5 17.25 L83.5 44.25 H69.5 V56.25 a26.5 26.5 0 0 1 -53 0 Z" fill="#FFFFFF"></path></svg><span>unmisso</span></a>
+<noscript><p class="error">Zet JavaScript aan om op te zeggen, of app ons.</p></noscript>
+
+<section id="step-phone">
+<h1>Opzeggen</h1>
+<p class="intro">Vul het 06-nummer in waarmee je klant bent. Je krijgt een sms met een link om op te zeggen.</p>
+<form id="form" novalidate>
+<div class="field"><label for="phone">Je 06-nummer</label><input id="phone" name="phone" type="tel" autocomplete="tel" required inputmode="tel"></div>
+<button class="cta">Stuur me de link</button>
+</form>
+</section>
+
+<section id="step-sent" hidden>
+<h1 tabindex="-1">Kijk in je sms'jes</h1>
+<p class="intro">Is dit nummer klant bij ons, dan heb je zo een sms met een link. De link werkt een uur.</p>
+</section>
+
+<section id="step-confirm" hidden>
+<h1 tabindex="-1">Opzeggen</h1>
+<p class="intro">Je zegt Unmisso op voor <strong id="name"></strong>.</p>
+<div class="card"><p>Je laatste dag is <strong class="date"></strong>. Tot en met die dag krijgen je bellers een sms.</p></div>
+<button class="cta" id="confirm">Zeg op</button>
+</section>
+
+<section id="step-done" hidden>
+<h1 tabindex="-1">Je hebt opgezegd</h1>
+<p class="intro">Je laatste dag is <strong class="date"></strong>. Daarna krijg je nog een laatste factuur voor je sms'jes.</p>
+<p>Zet na die dag ook het doorschakelen uit: bel <strong>##002#</strong> met je mobiel. Dat kunnen wij niet voor je doen.</p>
+</section>
+<p class="error" id="error" role="alert" hidden></p>
+
+<p>Kom je er niet uit? <a href="https://wa.me/31625324929?text=Hoi%20Unmisso%2C%20ik%20heb%20een%20vraag.">App ons</a>.</p>
+</main>
+</body>
+</html>

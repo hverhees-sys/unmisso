@@ -27,6 +27,12 @@ The Unmisso website. Everything in the `public` folder goes live on https://unmi
 - The site stores nothing. When a real form is added, also update `privacy.html` and the `Content-Security-Policy` line in `public/_headers`.
 - The design of the real sign-up steps (number, company, switching on, test call, payment) is on the Claude canvas "Unmisso website".
 
+## Sign-up and cancellation
+
+- `aanmelden.html` and `opzeggen.html` talk to the core (`core.unmisso.com`), which is in the private repository. `public/core.js` holds what they share.
+- `unmisso.com/aanmelden?via=jansen` remembers who referred the customer.
+- **Before it opens:** the core has to be connected to Moneybird, `voorwaarden.html` has to exist, and `privacy.html` has to say what the form stores. Only then point **Direct starten** to `/aanmelden`.
+
 ## Domain and email
 
 - unmisso.com is the main domain. www.unmisso.com redirects to it. Both must be attached to the Worker in Cloudflare as a Custom Domain.
