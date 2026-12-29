@@ -4,7 +4,7 @@ The Unmisso website. Everything in the `public` folder goes live on https://unmi
 
 ## How it works
 
-- The site is one page: `public/index.html`. There are also `instellen.html` (see Setup page), `voorwaarden.html` (terms and data processing agreement), `privacy.html` and `404.html`.
+- The site is one page: `public/index.html`. There are also `instellen.html` (see Setup page), `voorwaarden.html` (terms and data processing agreement), `privacy.html`, `status.html` (see Status page) and `404.html`.
 - The site runs on Cloudflare as the Worker `unmisso`. There is no build step: the `public` folder is deployed as it is.
 - `src/index.js` looks at every visit first and redirects www, other domains and insecure visits (http) to https://unmisso.com.
 - `wrangler.jsonc` tells Cloudflare which folder the site is. The name in that file must stay equal to the name of the Worker.
@@ -42,6 +42,15 @@ The Unmisso website. Everything in the `public` folder goes live on https://unmi
 - The codes use the number with a `0`, because the plus sign confused people. Mobile networks accept that format from any location ([3GPP TS 22.082](https://www.3gpp.org/DynaReport/22082.htm)).
 - The page names no providers and assumes the standard codes work everywhere (Haske, 29 December 2026). If a customer gets an error, [KPN](https://www.kpn.com/service/ugs/doorschakelen-mobiel) and [Simyo](https://www.simyo.nl/klantenservice/vragen/hoe-werkt-doorschakelen-2490) list a 4G/5G version: `*61*0851234567`, without `#` at the end.
 - No customer may get the short link `instellen`, because it would replace this page.
+
+## Status page
+
+`unmisso.com/status` shows whether Unmisso works. The questions on the home page link to it. `src/status.js` fills it in on every visit; there is nothing to maintain by hand.
+
+- **Calls** and **texts** come from [status.cm.com](https://status.cm.com), only the parts we use. If CM.com renames a part, the page shows "Onbekend"; then change the name in `status.js`.
+- **Invoices** come from [status.moneybird.com](https://status.moneybird.com).
+- **Links** are tested directly against our own database. That is why the Cloudflare status page is not used: it reports trouble all over the world that our customers mostly do not notice.
+- The page runs on Cloudflare too, so it is unreachable if Cloudflare itself is down.
 
 ## Domain and email
 
