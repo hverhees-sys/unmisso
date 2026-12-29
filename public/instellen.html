@@ -56,14 +56,14 @@ summary::-webkit-details-marker{display:none}.plus{flex:none}details[open] .plus
 details p{padding-right:24px}
 /* Step 2: a drawn phone that shows copy, paste and call. One loop takes 12 seconds. */
 .demo{box-sizing:border-box;width:100%;margin:0 0 20px;padding:20px 0 14px;border-radius:20px;background:#FFEFEA}
-.phone{position:relative;box-sizing:content-box;width:200px;height:356px;margin:0 auto;border:7px solid #1C1310;border-radius:34px;background:#FFF;overflow:hidden;isolation:isolate;font-size:13px;line-height:1.35}
-.screen{position:absolute;inset:0;border-radius:27px;box-sizing:border-box;padding:34px 14px 14px;background:#FFF;text-align:center}
+.phone{position:relative;box-sizing:content-box;width:184px;height:356px;margin:0 auto;border:7px solid #1C1310;border-radius:34px;background:#FFF;overflow:hidden;isolation:isolate;font-size:13px;line-height:1.35}
+.screen{position:absolute;inset:0;border-radius:27px;box-sizing:border-box;padding:34px 10px 14px;background:#FFF;text-align:center}
 .phone code{display:block;font-size:14px;white-space:nowrap}
 .dialer{padding-top:44px}.dialer code{height:20px}
 .keys{display:grid;grid-template-columns:repeat(3,42px);justify-content:center;gap:7px 12px;margin-top:44px}
 .keys span{height:34px;border-radius:17px;background:#F0EBE9;font-size:16px;font-weight:500;line-height:34px}
 .call{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:12px auto 0;border-radius:50%;background:#25D366}
-.paste{position:absolute;left:68px;top:72px;width:64px;border-radius:9px;background:#1C1310;color:#FFF;font-weight:700;line-height:28px}
+.paste{position:absolute;left:60px;top:72px;width:64px;border-radius:9px;background:#1C1310;color:#FFF;font-weight:700;line-height:28px}
 .card{margin-top:52px;padding:14px 8px;border:1px solid #D9CFCB;border-radius:16px}.card strong{display:block;margin-bottom:2px}
 .fake{position:relative;height:36px;margin-top:12px;border-radius:10px;background:#FF5630;font-weight:700;line-height:36px}.fake span{position:absolute;inset:0}
 .done{padding-top:96px}.done svg{display:block;margin:0 auto 14px}.done strong{display:block;font-size:16px}
@@ -84,7 +84,7 @@ details p{padding-right:24px}
 @keyframes t-paste{0%,28%{opacity:0}29%,51%{opacity:1}52%,100%{opacity:0}}
 @keyframes t-call{0%,52%{opacity:0}53%,67%{opacity:1}68%,100%{opacity:0}}
 @keyframes t-done{0%,66%{opacity:0}68%,98%{opacity:1}100%{opacity:0}}
-@keyframes finger{0%{opacity:0;transform:translate(150px,300px)}3%{opacity:1;transform:translate(150px,300px)}10%{transform:translate(142px,180px)}12.5%{transform:translate(142px,180px) scale(.65)}15%,27%{transform:translate(142px,180px)}35%{transform:translate(100px,54px)}37.5%{transform:translate(100px,54px) scale(.65)}40%{transform:translate(100px,54px)}44.5%{transform:translate(126px,96px)}47%{transform:translate(126px,96px) scale(.65)}49.5%,53%{transform:translate(126px,96px)}60%{transform:translate(112px,310px)}62.5%{transform:translate(112px,310px) scale(.65)}65%{opacity:1;transform:translate(112px,310px)}67%,100%{opacity:0;transform:translate(112px,310px)}}
+@keyframes finger{0%{opacity:0;transform:translate(138px,300px)}3%{opacity:1;transform:translate(138px,300px)}10%{transform:translate(132px,180px)}12.5%{transform:translate(132px,180px) scale(.65)}15%,27%{transform:translate(132px,180px)}35%{transform:translate(92px,54px)}37.5%{transform:translate(92px,54px) scale(.65)}40%{transform:translate(92px,54px)}44.5%{transform:translate(118px,96px)}47%{transform:translate(118px,96px) scale(.65)}49.5%,53%{transform:translate(118px,96px)}60%{transform:translate(104px,310px)}62.5%{transform:translate(104px,310px) scale(.65)}65%{opacity:1;transform:translate(104px,310px)}67%,100%{opacity:0;transform:translate(104px,310px)}}
 .demo.paused *{animation-play-state:paused !important}
 @media (prefers-reduced-motion:reduce){.demo *{animation:none !important}.demo .t-dial,.demo .t-code,.demo .t-paste{opacity:1}.finger,.pause{display:none !important}}
 @media (min-width:640px){.guide{display:grid;grid-template-columns:1fr 262px;gap:32px;align-items:start;margin-bottom:20px}.guide>*{margin-bottom:0}}
