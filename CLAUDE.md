@@ -1,19 +1,21 @@
 # Unmisso
 
-Antwoord in het Nederlands. Hoe de site werkt staat in `README.md`.
+Reply to Haske in Dutch. `README.md` explains how the site works.
 
-## Ontwerpprincipes
+## Design principles
 
-Toets elk voorstel en elke wijziging hieraan. Botst er iets, zeg dat dan voordat je verdergaat.
+Check every proposal and every change against these. If something conflicts, say so before you continue.
 
-1. **Automate:** wat vaker dan twee keer gebeurt, gaat vanzelf.
-2. **Niets lokaals:** alles is te beheren vanaf elk apparaat.
-3. **Simpel wint:** korte teksten, weinig stappen, weinig tools.
-4. **Veilig als standaard:** sleutels en klantgegevens staan nooit in de code.
+1. **Automate:** anything that happens more than twice runs by itself.
+2. **Nothing local:** everything can be managed from any device.
+3. **Simple wins:** short texts, few steps, few tools.
+4. **Secure by default:** keys and customer data are never in the code.
+5. **English behind the scenes:** code, names, database, documentation, commits and pull requests are in English. Everything customers see or hear, and conversations with Haske, stay Dutch.
 
-Geef nooit geld uit zonder akkoord van Haske.
+Never spend money without Haske's approval.
 
-## Werkwijze
+## Way of working
 
-- Deze repository is openbaar. Klanten, cijfers, plannen en beheerinfo horen in de privé-repository `unmisso-beheer`.
-- Draai `node scripts/controle.mjs` vóór elke commit. Los een melding op; verruim de controle niet om hem weg te krijgen.
+- This repository is public. Customers, figures, plans and operations info belong in the private repository `unmisso-beheer`.
+- Run `node scripts/check.mjs` before every commit. Fix what it reports; do not loosen the check to make a report go away.
+- Rename older Dutch code and files to English when you work on them. Keep public links and names that other systems use, such as Cloudflare and CM.com, unless you change both sides.
