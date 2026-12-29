@@ -22,10 +22,13 @@ The Unmisso website. Everything in the `public` folder goes live on https://unmi
 - Kies altijd Secret. Een gewone variabele (Text) verdwijnt bij de volgende publicatie.
 - Zet nummers nooit in deze repository, want die is openbaar.
 
-## Signing up temporarily goes by email
+## Signing up temporarily goes by WhatsApp
 
-- **Direct starten** (three buttons) opens an email to hallo@unmisso.com, with lines for company name, phone number and provider. A notice appears at the bottom for people without an email program.
-- **Ontvang een appje** also puts the entered mobile number in an email. You then send the WhatsApp message yourself.
+- **Direct starten** (three links) opens WhatsApp to the Unmisso business number, with lines for company name, phone number and provider.
+- **App ons** and **Stuur ons een appje** open the same chat with a short question.
+- **Vraag? App ons** is the button at the bottom right of every page. On the home page it appears after scrolling down (`site.js`). It is a plain link, not a chatbot. A new page needs the same `.chat` link and style.
+- The number is in the `wa.me` links on all three pages, in the visible text of `index.html` and `privacy.html`, and in `scripts/check.mjs` as the only real mobile number that may be public. If it changes, change it everywhere.
+- The email address stays in the footer and in `privacy.html`, for people without WhatsApp and because Dutch law (article 3:15d BW) names an email address among the contact details.
 - The site stores nothing. When a real form is added, also update `privacy.html` and the `Content-Security-Policy` line in `public/_headers`.
 - The design of the real sign-up steps (number, company, switching on, test call, payment) is on the Claude canvas "Unmisso website".
 

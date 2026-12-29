@@ -1,45 +1,29 @@
-// Unmisso: rekenkader, appje-formulier en de melding na "Direct starten".
-const MAIL = 'hallo@unmisso.com';
+// Unmisso: the value calculator, the questions and the WhatsApp button.
 const $ = (id) => document.getElementById(id);
 
-// Wat is een nieuwe klant waard? Tien gemiste nieuwe bellers, acht bellen niet opnieuw.
-const punten = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-const keuzes = [...document.querySelectorAll('.keuze')];
-function zetBedrag(n) {
-  $('bedrag').value = n ? punten(n) : '';
-  $('opspel').textContent = punten(n * 8);
-  keuzes.forEach((k) => k.setAttribute('aria-pressed', String(Number(k.dataset.bedrag) === n)));
+// What is a new customer worth? Of ten missed new callers, eight do not call again.
+const withDots = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const choices = [...document.querySelectorAll('.choice')];
+function setAmount(n) {
+  $('amount').value = n ? withDots(n) : '';
+  $('at-stake').textContent = withDots(n * 8);
+  choices.forEach((c) => c.setAttribute('aria-pressed', String(Number(c.dataset.amount) === n)));
 }
-keuzes.forEach((k) => k.addEventListener('click', () => zetBedrag(Number(k.dataset.bedrag))));
-$('bedrag').addEventListener('input', (e) => zetBedrag(Number(e.target.value.replace(/\D/g, '').slice(0, 7))));
+choices.forEach((c) => c.addEventListener('click', () => setAmount(Number(c.dataset.amount))));
+$('amount').addEventListener('input', (e) => setAmount(Number(e.target.value.replace(/\D/g, '').slice(0, 7))));
 
-// Direct starten: de link opent de mail, de melding helpt als er niets opent.
-document.querySelectorAll('[data-start]').forEach((a) => a.addEventListener('click', () => { $('melding').hidden = false; }));
-$('sluit').addEventListener('click', () => { $('melding').hidden = true; });
-$('kopieer').addEventListener('click', async (e) => {
-  try { await navigator.clipboard.writeText(MAIL); e.target.textContent = 'Gekopieerd'; }
-  catch { e.target.textContent = MAIL; }
-});
-
-// Vragen: er staat er steeds maar een open. De vraag waar je op tikt blijft op zijn plek staan,
-// ook als er erboven een antwoord dichtklapt. (Oudere browsers kennen <details name> nog niet.)
-const vragen = [...document.querySelectorAll('details[name="vraag"]')];
-vragen.forEach((v) => v.querySelector('summary').addEventListener('click', () => {
-  if (v.open) return;
-  const plek = v.getBoundingClientRect().top;
-  vragen.forEach((ander) => { if (ander !== v) ander.open = false; });
-  scrollBy({ top: v.getBoundingClientRect().top - plek, behavior: 'instant' });
+// Questions: only one is open at a time. The question you tap stays in place,
+// even when an answer above it closes. (Older browsers do not know <details name> yet.)
+const questions = [...document.querySelectorAll('details[name="question"]')];
+questions.forEach((q) => q.querySelector('summary').addEventListener('click', () => {
+  if (q.open) return;
+  const top = q.getBoundingClientRect().top;
+  questions.forEach((other) => { if (other !== q) other.open = false; });
+  scrollBy({ top: q.getBoundingClientRect().top - top, behavior: 'instant' });
 }));
 
-// Appje aanvragen: zet het nummer in een mail.
-$('appje-formulier').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const nummer = $('nummer').value.trim();
-  const goed = /^(06|\+316|00316)\d{8}$/.test(nummer.replace(/[\s\-().]/g, ''));
-  $('fout').hidden = goed;
-  if (!goed) { $('nummer').focus(); return; }
-  const tekst = 'Hoi Unmisso,\r\n\r\nStuur mij een appje met meer info.\r\n\r\nMijn 06-nummer: ' + nummer + '\r\n';
-  $('appje-klaar').hidden = false;
-  location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Stuur mij een appje') + '&body=' + encodeURIComponent(tekst);
-});
-$('nummer').addEventListener('input', () => { $('fout').hidden = true; });
+// The WhatsApp button appears once the visitor scrolls down, and hides again at the top.
+const chat = document.querySelector('.chat');
+const toggleChat = () => chat.classList.toggle('waiting', scrollY < 120);
+addEventListener('scroll', toggleChat, { passive: true });
+toggleChat();

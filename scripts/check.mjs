@@ -5,6 +5,8 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, existsSync } from 'node:fs';
 
 const EXAMPLE_NUMBER = '612345678';
+// Unmisso's own business number, public on the website. Never add a customer's number.
+const BUSINESS_NUMBER = '625324929';
 
 const RULES = [
   {
@@ -16,7 +18,7 @@ const RULES = [
     principle: 'Secure by default',
     message: 'mobile number, may belong to a customer',
     pattern: /(?<![\w.])(?:(?:\+|00)?31[ -]?(?:\(0\)[ -]?)?|0)6(?:[ -]?\d){8}(?!\w)/g,
-    allow: (text) => text.replace(/\D/g, '').endsWith(EXAMPLE_NUMBER),
+    allow: (text) => [EXAMPLE_NUMBER, BUSINESS_NUMBER].some((number) => text.replace(/\D/g, '').endsWith(number)),
   },
   {
     principle: 'Secure by default',
