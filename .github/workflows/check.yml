@@ -1,4 +1,4 @@
-name: Controle ontwerpprincipes
+name: Design principles check
 
 on:
   pull_request:
@@ -9,9 +9,9 @@ permissions:
   contents: read
 
 jobs:
-  controle:
+  check:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
-      - run: node scripts/controle.mjs
+      - run: node scripts/check.mjs
