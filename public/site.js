@@ -1,4 +1,4 @@
-// Unmisso: the value calculator and the questions.
+// Unmisso: the value calculator, the questions and the WhatsApp button.
 const $ = (id) => document.getElementById(id);
 
 // What is a new customer worth? Of ten missed new callers, eight do not call again.
@@ -21,3 +21,9 @@ questions.forEach((q) => q.querySelector('summary').addEventListener('click', ()
   questions.forEach((other) => { if (other !== q) other.open = false; });
   scrollBy({ top: q.getBoundingClientRect().top - top, behavior: 'instant' });
 }));
+
+// The WhatsApp button appears once the visitor scrolls down, and hides again at the top.
+const chat = document.querySelector('.chat');
+const toggleChat = () => chat.classList.toggle('waiting', scrollY < 120);
+addEventListener('scroll', toggleChat, { passive: true });
+toggleChat();
