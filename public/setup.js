@@ -21,7 +21,7 @@ function update() {
     code.closest('li').querySelector('.copy').disabled = !number;
   }
   const digits = input.value.replace(/\D/g, '');
-  if (number) message.textContent = 'Je codes staan klaar.';
+  if (number) message.textContent = 'Je code staat klaar.';
   else message.textContent = digits.length >= 10 ? 'Dit is geen 085-nummer. Controleer het nummer dat je van ons kreeg.' : hint;
 }
 
