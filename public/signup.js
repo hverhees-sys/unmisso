@@ -32,7 +32,7 @@ form.addEventListener('submit', (event) => {
   busy(byId('submit'), async () => {
     const input = Object.fromEntries(new FormData(form));
     const via = new URLSearchParams(location.search).get('via') ?? '';
-    const { token, url } = await ask('/signup', { ...input, terms: form.elements.terms.checked, via });
+    const { token, url } = await ask('/signup', { ...input, no_prepaid: form.elements.no_prepaid.checked, terms: form.elements.terms.checked, via });
     byId('pay').href = url;
     sessionStorage.setItem('pay', url);
     history.replaceState(null, '', `#${token}`);
