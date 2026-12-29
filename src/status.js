@@ -16,7 +16,7 @@ const MONEYBIRD_APP = 'Moneybird applicatie';
 
 // From best to worst: a service is as good as its worst part.
 const STATES = ['works', 'unknown', 'maintenance', 'degraded', 'down'];
-const LABELS = { works: 'Werkt', unknown: 'Onbekend', maintenance: 'Onderhoud', degraded: 'Hapert', down: 'Storing' };
+const LABELS = { works: 'Werkt', unknown: 'Onbekend', maintenance: 'Onderhoud', degraded: 'Werkt deels', down: 'Storing' };
 
 // The heading and the line below it, for the worst state of what a caller notices.
 const REASSURANCE = 'Je eigen telefoon werkt gewoon. Je hoeft niets te doen.';
@@ -24,7 +24,7 @@ const SUMMARIES = {
   works: ['Alles werkt', 'Je gemiste oproepen worden opgevangen.'],
   unknown: ['We kunnen nu niet alles controleren', 'Dat betekent niet dat er iets stuk is.'],
   maintenance: ['Er is onderhoud', REASSURANCE],
-  degraded: ['Er hapert iets', REASSURANCE],
+  degraded: ['Niet alles werkt goed', REASSURANCE],
   down: ['Er is een storing', REASSURANCE],
 };
 // If only the invoices have trouble, the customer's callers do not notice.
