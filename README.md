@@ -10,12 +10,12 @@ De website van Unmisso. Alles in de map `public` komt live op https://unmisso.co
 - `wrangler.jsonc` vertelt Cloudflare welke map de site is. De naam in dat bestand moet gelijk blijven aan de naam van de Worker.
 - Zodra deze repository in Cloudflare aan de Worker is gekoppeld (Settings, Builds), komt elke wijziging op de branch `main` vanzelf live.
 
-## Korte links voor de sms
+## Short links for the text message
 
-`unmisso.com/jansen` stuurt door naar de WhatsApp van die ondernemer. De nummers staan in de database van Unmisso, niet hier. De Worker `unmisso-kern` zoekt ze op.
+`unmisso.com/jansen` redirects to that business owner's WhatsApp. The numbers are in the Unmisso database, not here. The Worker `unmisso-core` looks them up.
 
-- Oude links die nog als geheim in Cloudflare staan (`LINK_JANSEN`), blijven werken zolang de naam niet in de database staat.
-- Zet nummers nooit in deze repository, want die is openbaar.
+- Old links stored as a secret in Cloudflare (`LINK_JANSEN`) keep working as long as the slug is not in the database.
+- Never put numbers in this repository, because it is public.
 
 ## Aanmelden is tijdelijk via e-mail
 

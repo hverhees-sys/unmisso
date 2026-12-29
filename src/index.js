@@ -1,57 +1,57 @@
 /**
- * Unmisso: de Worker achter unmisso.com.
+ * Unmisso: the Worker behind unmisso.com.
  *
- * Doet drie dingen:
- * 1. Stuurt bezoekers van de www-variant en andere gekoppelde domeinen door
- *    naar https://unmisso.com, met het pad erbij. Bezoekers zonder
- *    beveiligde verbinding (http) gaan daar ook heen.
- * 2. Stuurt de korte link uit de sms (unmisso.com/naam) door naar de WhatsApp
- *    van die ondernemer.
- * 3. Laat al het andere over aan de bestanden in de map public.
+ * It does three things:
+ * 1. Redirects visitors of the www variant and other connected domains to
+ *    https://unmisso.com, keeping the path. Visitors without a secure
+ *    connection (http) go there too.
+ * 2. Redirects the short link from the text message (unmisso.com/slug) to that
+ *    business owner's WhatsApp.
+ * 3. Leaves everything else to the files in the public folder.
  */
 
-const HOOFDDOMEIN = 'unmisso.com';
+const MAIN_DOMAIN = 'unmisso.com';
 
 /**
- * Zoekt de WhatsApp-link bij een pad als /jansen, of geeft null.
+ * Finds the WhatsApp link for a path like /jansen, or returns null.
  *
- * Het nummer staat nooit in deze code: de repository is openbaar. Het komt uit
- * de database, via de interne koppeling LINKS. Staat de naam daar niet in, dan
- * telt het oude geheim in Cloudflare nog: /jansen-bouw hoort bij LINK_JANSEN_BOUW.
+ * The number is never in this code: the repository is public. It comes from the
+ * database, through the internal connection LINKS. If the slug is not in there,
+ * the old Cloudflare secret still counts: /jansen-bouw belongs to LINK_JANSEN_BOUW.
  */
-async function whatsappLink(pad, env) {
-  const naam = pad.match(/^\/([a-z0-9-]{1,40})\/?$/i)?.[1];
-  if (!naam) return null;
+async function whatsappLink(path, env) {
+  const slug = path.match(/^\/([a-z0-9-]{1,40})\/?$/i)?.[1];
+  if (!slug) return null;
 
-  let waarde = null;
+  let value = null;
   try {
-    waarde = await env.LINKS.whatsapp(naam.toLowerCase());
-  } catch (fout) {
-    // Storing in de database: de rest van de site moet blijven werken.
-    console.error('Link niet opgezocht: ' + fout.message);
+    value = await env.LINKS.whatsapp(slug.toLowerCase());
+  } catch (error) {
+    // Database trouble: the rest of the site has to keep working.
+    console.error('Link lookup failed: ' + error.message);
   }
-  waarde ??= env['LINK_' + naam.toUpperCase().replaceAll('-', '_')];
-  if (typeof waarde !== 'string') return null;
+  value ??= env['LINK_' + slug.toUpperCase().replaceAll('-', '_')];
+  if (typeof value !== 'string') return null;
 
-  // 06 12345678 en +31 6 12345678 worden allebei 31612345678.
-  const nummer = waarde.replace(/\D/g, '').replace(/^0(?=[1-9])/, '31');
-  return /^[1-9]\d{7,14}$/.test(nummer) ? 'https://wa.me/' + nummer : null;
+  // 06 12345678 and +31 6 12345678 both become 31612345678.
+  const number = value.replace(/\D/g, '').replace(/^0(?=[1-9])/, '31');
+  return /^[1-9]\d{7,14}$/.test(number) ? 'https://wa.me/' + number : null;
 }
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // Testadressen (workers.dev, localhost) blijven staan.
+    // Test addresses (workers.dev, localhost) are left alone.
     const host = url.hostname.toLowerCase();
     const isTest = host.endsWith('.workers.dev') || host === 'localhost' || host === '127.0.0.1';
-    if (!isTest && (host !== HOOFDDOMEIN || url.protocol === 'http:')) {
-      return Response.redirect('https://' + HOOFDDOMEIN + url.pathname + url.search, 301);
+    if (!isTest && (host !== MAIN_DOMAIN || url.protocol === 'http:')) {
+      return Response.redirect('https://' + MAIN_DOMAIN + url.pathname + url.search, 301);
     }
 
     const link = await whatsappLink(url.pathname, env);
     if (link) {
-      // Tijdelijk (302) en niet bewaren, zodat een nieuw nummer meteen werkt.
+      // Temporary (302) and not cached, so a new number works right away.
       return new Response(null, {
         status: 302,
         headers: { Location: link, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' },
