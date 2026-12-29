@@ -38,6 +38,7 @@ The Unmisso website. Everything in the `public` folder goes live on https://unmi
 `unmisso.com/instellen` explains how a customer turns on Unmisso. The home page does not link to it and search engines skip it (`noindex`).
 
 - Send each customer a personal link with their own 085 number after the `#`: `unmisso.com/instellen#0851234567`. The codes are then ready to copy (`setup.js`). The part after `#` never reaches the server.
+- Step 2 shows a drawn phone that copies, pastes and calls the code. It is HTML and CSS in the page, not a video, so it shows the customer's own number.
 - Only the code for no answer (61) is needed. Busy (67) and no coverage (62) are recommended but optional.
 - The codes use the number with a `0`, because the plus sign confused people. Mobile networks accept that format from any location ([3GPP TS 22.082](https://www.3gpp.org/DynaReport/22082.htm)).
 - The page names no providers and assumes the standard codes work everywhere (Haske, 29 December 2026). If a customer gets an error, [KPN](https://www.kpn.com/service/ugs/doorschakelen-mobiel) and [Simyo](https://www.simyo.nl/klantenservice/vragen/hoe-werkt-doorschakelen-2490) list a 4G/5G version: `*61*0851234567`, without `#` at the end.
