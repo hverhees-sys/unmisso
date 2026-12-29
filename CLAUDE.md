@@ -17,5 +17,6 @@ Never spend money without Haske's approval.
 ## Way of working
 
 - This repository is public. Customers, figures, plans and operations info belong in the private repository `unmisso-beheer`.
+- Business rules, such as prices, limits and periods, are listed in `RULES.md` in `unmisso-beheer`. When a rule changes here, update that list too.
 - Run `node scripts/check.mjs` before every commit. Fix what it reports; do not loosen the check to make a report go away.
 - Rename older Dutch code and files to English when you work on them. Keep public links and names that other systems use, such as Cloudflare and CM.com, unless you change both sides.
