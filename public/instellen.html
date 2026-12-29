@@ -55,7 +55,7 @@ summary::-webkit-details-marker{display:none}.plus{flex:none}details[open] .plus
 .check{margin-top:40px;font-size:15px}
 details p{padding-right:24px}
 /* Step 2: a drawn phone that shows copy, paste and call. One loop takes 12 seconds. */
-.demo{box-sizing:border-box;width:100%;margin:0 0 20px;padding:20px 0 14px;border-radius:20px;background:#FFEFEA}
+.demo{box-sizing:border-box;width:100%;margin:0 0 20px;padding:32px 0 20px;border-radius:20px;background:#FFEFEA}
 .phone{position:relative;box-sizing:content-box;width:184px;height:356px;margin:0 auto;border:7px solid #1C1310;border-radius:34px;background:#FFF;overflow:hidden;isolation:isolate;font-size:13px;line-height:1.35}
 .screen{position:absolute;inset:0;border-radius:27px;box-sizing:border-box;padding:34px 10px 14px;background:#FFF;text-align:center}
 .phone code{display:block;font-size:14px;white-space:nowrap}
@@ -87,7 +87,7 @@ details p{padding-right:24px}
 @keyframes finger{0%{opacity:0;transform:translate(138px,300px)}3%{opacity:1;transform:translate(138px,300px)}10%{transform:translate(132px,180px)}12.5%{transform:translate(132px,180px) scale(.65)}15%,27%{transform:translate(132px,180px)}35%{transform:translate(92px,54px)}37.5%{transform:translate(92px,54px) scale(.65)}40%{transform:translate(92px,54px)}44.5%{transform:translate(118px,96px)}47%{transform:translate(118px,96px) scale(.65)}49.5%,53%{transform:translate(118px,96px)}60%{transform:translate(104px,310px)}62.5%{transform:translate(104px,310px) scale(.65)}65%{opacity:1;transform:translate(104px,310px)}67%,100%{opacity:0;transform:translate(104px,310px)}}
 .demo.paused *{animation-play-state:paused !important}
 @media (prefers-reduced-motion:reduce){.demo *{animation:none !important}.demo .t-dial,.demo .t-code,.demo .t-paste{opacity:1}.finger,.pause{display:none !important}}
-@media (min-width:640px){.guide{display:grid;grid-template-columns:1fr 262px;gap:32px;align-items:start;margin-bottom:20px}.guide>*{margin-bottom:0}}
+@media (min-width:640px){.guide{display:grid;grid-template-columns:1fr 320px;gap:28px;align-items:start;margin-bottom:20px}.guide>*{margin-bottom:0}}
 </style>
 <script src="/setup.js" defer></script>
 </head>
