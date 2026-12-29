@@ -13,5 +13,7 @@
     // De Worker kijkt eerst mee, zodat hij de andere domeinen kan doorverwijzen
     "run_worker_first": true
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Nodig om van elke pull request een proefversie te maken
+  "previews": {}
 }
