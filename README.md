@@ -4,7 +4,7 @@ The Unmisso website. Everything in the `public` folder goes live on https://unmi
 
 ## How it works
 
-- The site is one page: `public/index.html`. There are also `instellen.html` (see Setup page), `privacy.html` and `404.html`.
+- The site is one page: `public/index.html`. There are also `instellen.html` (see Setup page), `voorwaarden.html` (terms and data processing agreement), `privacy.html` and `404.html`.
 - The site runs on Cloudflare as the Worker `unmisso`. There is no build step: the `public` folder is deployed as it is.
 - `src/index.js` looks at every visit first and redirects www, other domains and insecure visits (http) to https://unmisso.com.
 - `wrangler.jsonc` tells Cloudflare which folder the site is. The name in that file must stay equal to the name of the Worker.
@@ -27,7 +27,7 @@ The Unmisso website. Everything in the `public` folder goes live on https://unmi
 - **Direct starten** (three links) opens WhatsApp to the Unmisso business number, with lines for company name, phone number and provider.
 - **App ons** and **Stuur ons een appje** open the same chat with a short question.
 - **Vraag? App ons** is the button at the bottom right of every page, except the setup page. On the home page it appears after scrolling down (`site.js`). It is a plain link, not a chatbot. A new public page needs the same `.chat` link and style.
-- The number is in the `wa.me` links on every page, in the visible text of `index.html` and `privacy.html`, and in `scripts/check.mjs` as the only real mobile number that may be public. If it changes, change it everywhere.
+- The number is in the `wa.me` links on every page, in the visible text of `index.html`, `voorwaarden.html` and `privacy.html`, and in `scripts/check.mjs` as the only real mobile number that may be public. If it changes, change it everywhere.
 - The email address stays in the footer and in `privacy.html`, for people without WhatsApp and because Dutch law (article 3:15d BW) names an email address among the contact details.
 - The site stores nothing. When a real form is added, also update `privacy.html` and the `Content-Security-Policy` line in `public/_headers`.
 - The design of the real sign-up steps (number, company, switching on, test call, payment) is on the Claude canvas "Unmisso website".
@@ -49,6 +49,7 @@ The Unmisso website. Everything in the `public` folder goes live on https://unmi
 ## Making changes
 
 - **Price:** in `index.html`, in the block `id="prijs"` and in the example message in the block `id="appje"`.
+- **Terms:** in `voorwaarden.html`. Prices are in article 4. Customers get a month's notice of a change, so update the date at the bottom too.
 - **Colours:** orange `#FF5630`, near black `#1C1310`, light pink `#FFEFEA`. Green `#25D366` is only for WhatsApp.
 - **Share image:** `public/og.jpg` appears when you share the link.
 - **82%:** comes from research by Quo (2026). The source is below the box; if you change the figure, change the source too.
