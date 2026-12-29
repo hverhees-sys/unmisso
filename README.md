@@ -29,7 +29,7 @@ The Unmisso website. Everything in the `public` folder goes live on https://unmi
 
 ## Sign-up and cancellation
 
-- `aanmelden.html` and `opzeggen.html` talk to the core (`core.unmisso.com`), which is in the private repository. `public/core.js` holds what they share.
+- `aanmelden.html` and `opzeggen.html` talk to the core (`core.unmisso.com`), which is in the private repository. `public/core.js` and `public/fields.js` hold what they share. Visitors see and type 06; the core stores 316.
 - `unmisso.com/aanmelden?via=jansen` remembers who referred the customer.
 - **Before it opens:** the core has to be connected to Moneybird and invoices have to match the terms in `voorwaarden.html`. Only then point **Direct starten** to `/aanmelden`.
 

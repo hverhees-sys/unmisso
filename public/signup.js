@@ -1,9 +1,11 @@
 // Sign-up page: form, direct debit, 085 number.
 // The code of this sign-up is behind the # of the address, so reloading the page does no harm.
 import { ask, busy, byId, showStep } from '/core.js';
+import { checkFields } from '/fields.js';
 
 const PAUSE = 5000;
 const form = byId('form');
+const fieldsAreRight = checkFields(form);
 
 async function follow(token) {
   // Keeps asking after the payment too: once we approve, the page goes on by itself.
@@ -26,6 +28,7 @@ async function follow(token) {
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
+  if (!fieldsAreRight()) return;
   busy(byId('submit'), async () => {
     const input = Object.fromEntries(new FormData(form));
     const via = new URLSearchParams(location.search).get('via') ?? '';
