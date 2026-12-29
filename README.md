@@ -26,7 +26,8 @@ The Unmisso website. Everything in the `public` folder goes live on https://unmi
 
 - **Direct starten** (three links) opens WhatsApp to the Unmisso business number, with lines for company name, phone number and provider.
 - **App ons** and **Stuur ons een appje** open the same chat with a short question.
-- The number is in the `wa.me` links and the visible text in `index.html` and `privacy.html`, and in `scripts/check.mjs` as the only real mobile number that may be public. If it changes, change it in all three.
+- **Vraag? App ons** is the button at the bottom right of every page. It is a plain link, not a chatbot. A new page needs the same `.chat` link and style.
+- The number is in the `wa.me` links on all three pages, in the visible text of `index.html` and `privacy.html`, and in `scripts/check.mjs` as the only real mobile number that may be public. If it changes, change it everywhere.
 - The email address stays in the footer and in `privacy.html`, for people without WhatsApp and because Dutch law (article 3:15d BW) names an email address among the contact details.
 - The site stores nothing. When a real form is added, also update `privacy.html` and the `Content-Security-Policy` line in `public/_headers`.
 - The design of the real sign-up steps (number, company, switching on, test call, payment) is on the Claude canvas "Unmisso website".
