@@ -1,14 +1,17 @@
 /**
  * Unmisso: the Worker behind unmisso.com.
  *
- * It does three things:
+ * It does four things:
  * 1. Redirects visitors of the www variant and other connected domains to
  *    https://unmisso.com, keeping the path. Visitors without a secure
  *    connection (http) go there too.
  * 2. Redirects the short link from the text message (unmisso.com/slug) to that
  *    business owner's WhatsApp.
- * 3. Leaves everything else to the files in the public folder.
+ * 3. Fills in the status page (status.js).
+ * 4. Leaves everything else to the files in the public folder.
  */
+
+import { statusPage } from './status.js';
 
 const MAIN_DOMAIN = 'unmisso.com';
 
@@ -48,6 +51,8 @@ export default {
     if (!isTest && (host !== MAIN_DOMAIN || url.protocol === 'http:')) {
       return Response.redirect('https://' + MAIN_DOMAIN + url.pathname + url.search, 301);
     }
+
+    if (url.pathname === '/status') return statusPage(request, env);
 
     const link = await whatsappLink(url.pathname, env);
     if (link) {
