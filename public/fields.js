@@ -2,8 +2,8 @@
 // and stores phone numbers in the international format.
 const FORMATS = {
   phone(value) {
-    const number = value.replace(/\(0\)|[\s().-]/g, '').replace(/^(\+31|0031|31|0)(?=6)/, '0');
-    return /^06\d{8}$/.test(number) && number.replace(/^(..)(.{8})$/, '$1 $2');
+    const number = value.replace(/\(0\)|[\s()./-]/g, '').replace(/^(\+31|0031|31|0)(?=6)/, '0');
+    return /^06\d{8}$/.test(number) && number.replace(/^(..)(....)(....)$/, '$1 $2 $3');
   },
   zipcode(value) {
     const zipcode = value.replace(/\s/g, '').toUpperCase();
@@ -17,7 +17,7 @@ const FORMATS = {
   },
 };
 const MESSAGES = {
-  phone: 'Vul een Nederlands 06-nummer in, zoals 06 12345678.',
+  phone: 'Vul een Nederlands 06-nummer in, zoals 06 1234 5678.',
   zipcode: 'Vul een Nederlandse postcode in, zoals 1234 AB.',
   email: 'Dit e-mailadres klopt niet.',
   address: 'Vul je straat en huisnummer in.',
