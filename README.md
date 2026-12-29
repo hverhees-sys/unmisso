@@ -45,7 +45,7 @@ The Unmisso website. Everything in the `public` folder goes live on https://unmi
 
 ## Status page
 
-`unmisso.com/status` shows whether Unmisso works. The questions on the home page link to it. `src/status.js` fills it in on every visit; there is nothing to maintain by hand.
+`unmisso.com/status` shows whether Unmisso works. `src/status.js` fills it in on every visit; there is nothing to maintain by hand.
 
 - **Calls** and **texts** come from [status.cm.com](https://status.cm.com), and **invoices** from [status.moneybird.com](https://status.moneybird.com), only the parts we use. If one of them renames a part, the page shows "Onbekend"; then change the name in `status.js`.
 - **Links** are tested directly against our own database. That is why the Cloudflare status page is not used: it reports trouble all over the world that our customers mostly do not notice.
