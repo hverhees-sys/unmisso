@@ -6,20 +6,21 @@ const PAUSE = 5000;
 const form = byId('form');
 
 async function follow(token) {
-  let state;
-  while (!['approval', 'done'].includes(state)) {
+  // Keeps asking after the payment too: once we approve, the page goes on by itself.
+  let state = 'payment';
+  while (state !== 'done') {
     try {
       const answer = await ask('/signup/check', { token });
-      state = answer.state;
-      if (state === 'done') {
+      if (answer.state === 'done') {
         byId('number').textContent = answer.number.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3');
         byId('setup').href = `/instellen#${answer.number}`;
       }
+      if (answer.state !== state) showStep(answer.state);
+      state = answer.state;
     } catch (error) {
       byId('waiting').textContent = error.message;
     }
-    if (state !== 'payment' && state) showStep(state);
-    else await new Promise((resolve) => setTimeout(resolve, PAUSE));
+    if (state !== 'done') await new Promise((resolve) => setTimeout(resolve, PAUSE));
   }
 }
 
