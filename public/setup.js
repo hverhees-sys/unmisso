@@ -14,9 +14,9 @@ function parse(text) {
 function update() {
   const number = parse(input.value);
   for (const code of codes) {
-    const { before, after, format } = code.dataset;
+    const { before, after } = code.dataset;
     const target = document.createElement(number ? 'span' : 'i');
-    target.textContent = number ? (format === 'international' ? '+31' : '0') + number : '085-nummer';
+    target.textContent = number ? `+31${number}` : '085-nummer';
     code.replaceChildren(before, target, after);
     code.closest('li').querySelector('.copy').disabled = !number;
   }

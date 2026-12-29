@@ -37,8 +37,8 @@ The Unmisso website. Everything in the `public` folder goes live on https://unmi
 `unmisso.com/instellen` explains how a customer turns on Unmisso. The home page does not link to it and search engines skip it (`noindex`).
 
 - Send each customer a personal link with their own 085 number after the `#`: `unmisso.com/instellen#0851234567`. The codes are then ready to copy (`setup.js`). The part after `#` never reaches the server.
-- Only the code for no answer (61) is needed. Busy (67) and no coverage (62) are recommended but optional. The second set, with one asterisk, is for providers that need it on 4G or 5G.
-- Sources, checked on 29 December 2026: [KPN](https://www.kpn.com/service/ugs/doorschakelen-mobiel), [Odido](https://www.odido.nl/service/veelgestelde-vragen/hoe-kan-ik-telefoongesprekken-doorschakelen/000453052) and [Simyo](https://www.simyo.nl/klantenservice/vragen/hoe-werkt-doorschakelen-2490). Vodafone's own page could not be opened, so its codes come from other websites.
+- Only the code for no answer (61) is needed. Busy (67) and no coverage (62) are recommended but optional.
+- The page names no providers and assumes the standard codes work everywhere (Haske, 29 December 2026). If a customer gets an error, [KPN](https://www.kpn.com/service/ugs/doorschakelen-mobiel) and [Simyo](https://www.simyo.nl/klantenservice/vragen/hoe-werkt-doorschakelen-2490) list a 4G/5G version: `*61*0851234567`, without `#` at the end.
 - No customer may get the short link `instellen`, because it would replace this page.
 
 ## Domain and email
