@@ -1,6 +1,6 @@
-// Instellingen voor Cloudflare Workers.
-// De website staat in de map public; src/index.js regelt de doorverwijzingen.
-// "name" moet gelijk zijn aan de naam van de Worker in Cloudflare, anders mislukt het publiceren.
+// Settings for Cloudflare Workers.
+// The website is in the public folder; src/index.js handles the redirects.
+// "name" must equal the name of the Worker in Cloudflare, otherwise publishing fails.
 {
   "name": "unmisso",
   "main": "src/index.js",
@@ -10,10 +10,13 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    // De Worker kijkt eerst mee, zodat hij de andere domeinen kan doorverwijzen
+    // The Worker runs first, so it can redirect the other domains
     "run_worker_first": true
   },
+  // Internal connection to the database for the short links (unmisso.com/slug).
+  // The Worker unmisso-core must exist, otherwise publishing fails.
+  "services": [{ "binding": "LINKS", "service": "unmisso-core", "entrypoint": "Links" }],
   "observability": { "enabled": true },
-  // Nodig om van elke pull request een proefversie te maken
+  // Needed to create a preview of every pull request
   "previews": {}
 }

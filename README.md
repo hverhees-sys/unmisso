@@ -10,17 +10,12 @@ The Unmisso website. Everything in the `public` folder goes live on https://unmi
 - `wrangler.jsonc` tells Cloudflare which folder the site is. The name in that file must stay equal to the name of the Worker.
 - This repository is connected to the Worker in Cloudflare (Settings, Builds), so every change on the `main` branch goes live automatically.
 
-## Korte links voor de sms
+## Short links for the text message
 
-`unmisso.com/jansen` stuurt door naar de WhatsApp van die ondernemer. Zo voeg je er een toe:
+`unmisso.com/jansen` redirects to that business owner's WhatsApp. The numbers are in the Unmisso database, not here. The Worker `unmisso-core` looks them up.
 
-1. Open in Cloudflare de Worker `unmisso` en ga naar Settings, Variables and Secrets.
-2. Voeg een variabele toe van het type **Secret**, met als naam `LINK_JANSEN` en als waarde het WhatsApp-nummer, bijvoorbeeld `31612345678`.
-3. Klik op Deploy en open de link op je telefoon.
-
-- Heeft de naam een streepje, gebruik dan een laag streepje: `/jansen-bouw` hoort bij `LINK_JANSEN_BOUW`.
-- Kies altijd Secret. Een gewone variabele (Text) verdwijnt bij de volgende publicatie.
-- Zet nummers nooit in deze repository, want die is openbaar.
+- Old links stored as a secret in Cloudflare (`LINK_JANSEN`) keep working as long as the slug is not in the database.
+- Never put numbers in this repository, because it is public.
 
 ## Signing up temporarily goes by WhatsApp
 
@@ -31,6 +26,12 @@ The Unmisso website. Everything in the `public` folder goes live on https://unmi
 - The email address stays in the footer and in `privacy.html`, for people without WhatsApp and because Dutch law (article 3:15d BW) names an email address among the contact details.
 - The site stores nothing. When a real form is added, also update `privacy.html` and the `Content-Security-Policy` line in `public/_headers`.
 - The design of the real sign-up steps (number, company, switching on, test call, payment) is on the Claude canvas "Unmisso website".
+
+## Sign-up and cancellation
+
+- `aanmelden.html` and `opzeggen.html` talk to the core (`core.unmisso.com`), which is in the private repository. `public/core.js` and `public/fields.js` hold what they share. Visitors see and type 06; the core stores 316.
+- `unmisso.com/aanmelden?via=jansen` remembers who referred the customer.
+- **Before it opens:** the core has to be connected to Moneybird and invoices have to match the terms in `voorwaarden.html`. Only then point **Direct starten** to `/aanmelden`.
 
 ## Setup page
 
