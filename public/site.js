@@ -22,8 +22,10 @@ questions.forEach((q) => q.querySelector('summary').addEventListener('click', ()
   scrollBy({ top: q.getBoundingClientRect().top - top, behavior: 'instant' });
 }));
 
-// The WhatsApp button appears once the visitor scrolls down, and hides again at the top.
+// The WhatsApp button appears once the visitor has scrolled past the header with the orange block.
 const chat = document.querySelector('.chat');
-const toggleChat = () => chat.classList.toggle('waiting', scrollY < 120);
+const header = document.querySelector('header');
+const toggleChat = () => chat.classList.toggle('waiting', header.getBoundingClientRect().bottom > 1);
 addEventListener('scroll', toggleChat, { passive: true });
+addEventListener('resize', toggleChat);
 toggleChat();
