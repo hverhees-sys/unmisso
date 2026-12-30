@@ -12,7 +12,7 @@
  * 5. Leaves everything else to the files in the public folder.
  */
 
-import { audiencePage, findAudience, sitemap } from './audience-page.js';
+import { findAudience, homePage, sitemap } from './audience-page.js';
 import { statusPage } from './status.js';
 
 const MAIN_DOMAIN = 'unmisso.com';
@@ -57,8 +57,11 @@ export default {
     if (url.pathname === '/status') return statusPage(request, env);
     if (url.pathname === '/sitemap.xml') return sitemap(request, env);
 
+    if (url.pathname === '/') return homePage(request, env);
     const audience = findAudience(url.pathname);
-    if (audience) return audiencePage(audience, request, env);
+    if (audience) return homePage(request, env, audience);
+    // The list of audiences is in the footer of the home page.
+    if (/^\/voor\/?$/.test(url.pathname)) return Response.redirect(new URL('/#voor-wie', url).href, 302);
 
     const link = await whatsappLink(url.pathname, env);
     if (link) {
