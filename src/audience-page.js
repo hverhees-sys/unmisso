@@ -17,8 +17,11 @@ const euros = (amount) => amount.toLocaleString('nl-NL');
 const escape = (value) => value.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const capital = (value) => value[0].toUpperCase() + value.slice(1);
 
-const footerLinks = Object.entries(AUDIENCES)
-  .map(([key, { plural }]) => `<a href="${PREFIX}${key}">${escape(capital(plural))}</a>`).join('');
+/** A column in the footer for every group of audiences. */
+const footerColumns = Object.entries(Object.groupBy(Object.entries(AUDIENCES), ([, { group }]) => group))
+  .map(([group, audiences], i) => `<nav aria-labelledby="footer-group-${i}"><h2 id="footer-group-${i}">${escape(group)}</h2>${
+    audiences.map(([key, { plural }]) => `<a href="${PREFIX}${key}">${escape(capital(plural))}</a>`).join('')}</nav>`)
+  .join('');
 
 /** Example texts for voicemail and WhatsApp, with what Unmisso does instead. */
 function examples({ plural, voicemail, autoReply }) {
@@ -60,7 +63,7 @@ export async function homePage(request, env, audience = null) {
   const headers = new Headers(page.headers);
   headers.delete('ETag'); // Belongs to the file, not to what we make of it.
   const rewriter = new HTMLRewriter()
-    .on('#voor-wie', { element: (el) => { el.append(footerLinks, { html: true }); } });
+    .on('#footer-contact', { element: (el) => { el.before(footerColumns, { html: true }); } });
   if (audience) fillIn(rewriter, audience);
   return rewriter.transform(new Response(page.body, { status: 200, headers }));
 }

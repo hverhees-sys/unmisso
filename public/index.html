@@ -45,17 +45,18 @@ details[open] .plus{transform:rotate(45deg)}
 @media print{.chat{display:none}}
 .reveal{transition:opacity .7s ease-out,transform .7s cubic-bezier(.2,.7,.2,1)}.reveal.below{opacity:0;transform:translateY(32px)}
 @media print{.reveal.below{opacity:1;transform:none}}
-.footer{background:#1C1310;color:#FFFFFF;padding:56px clamp(24px,5vw,64px) 92px;font-size:16px}
-.footer>div{max-width:1152px;margin:0 auto}.footer a{color:#FFFFFF}.footer a:focus-visible{outline-color:#FFFFFF}
-.footer h2{margin:0 0 8px;font-size:16px;font-weight:700}
-.columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:32px 48px}
-.columns a{display:block;width:fit-content;line-height:40px}.columns p{margin:0;line-height:28px;padding-top:6px;color:#CFC3BE}
-.base{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;box-sizing:border-box;padding-top:28px;border-top:1px solid #4A3D38}
-.footer>.base{margin-top:40px}
-.footer>.audiences{margin-top:40px;display:flex;flex-wrap:wrap;gap:0 24px}.audiences h2{flex-basis:100%}.audiences a{color:#CFC3BE;font-size:15px;line-height:40px}
+.footer{background:#1C1310;color:#FFFFFF;padding:64px clamp(24px,5vw,64px) 92px;font-size:15px}
+.footer>div{max-width:1152px;margin:0 auto}.footer a{color:#FFFFFF}.footer a:focus-visible{outline-color:#FFFFFF}.footer p{margin:0;color:#CFC3BE}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 32px;padding-bottom:40px;border-bottom:1px solid #4A3D38}
+.top p{margin-top:8px;font-size:17px}.footer .trial{box-sizing:border-box;background:#FF5630;color:#1C1310;border-radius:14px;padding:0 24px;font-size:17px;font-weight:700;line-height:52px;text-align:center}
 .logo{display:flex;align-items:center;gap:12px;font:700 30px/36px "Instrument Sans",sans-serif;letter-spacing:-.035em}
-.base nav{display:flex;flex-wrap:wrap;gap:0 24px;font-size:14px}.base nav a{color:#CFC3BE;line-height:44px}
-.base p{flex-basis:100%;margin:0;font-size:14px;color:#CFC3BE}
+.footer .columns{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:40px 24px;padding:44px 0 48px}
+.columns h2{margin:0 0 10px;font-size:15px;line-height:22px;font-weight:700}
+.columns a{display:block;width:fit-content;padding:7px 0;line-height:21px;color:#CFC3BE;overflow-wrap:anywhere}.columns a:hover{color:#FFFFFF}
+.base{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px;padding-top:20px;border-top:1px solid #4A3D38;font-size:14px}
+.base nav{display:flex;flex-wrap:wrap;gap:0 24px}.base nav a{color:#CFC3BE;line-height:44px}.base .small{flex-basis:100%;font-size:13px}
+@media (max-width:1023px){.footer .columns{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.footer .columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}.footer .trial{width:100%}}
 </style>
 <script src="/site.js" defer></script>
 </head>
@@ -226,16 +227,18 @@ details[open] .plus{transform:rotate(45deg)}
 </main>
 
 <footer class="footer">
-<div class="columns">
-<nav aria-labelledby="footer-unmisso"><h2 id="footer-unmisso">Unmisso</h2><a href="#uitleg">Zo werkt het</a><a href="#prijs">Prijs</a><a href="#vragen">Veelgestelde vragen</a></nav>
-<div><h2>Contact</h2><a href="https://wa.me/31625324929?text=Hoi%20Unmisso%2C%20ik%20wil%20graag%20meer%20weten.">WhatsApp 06 25324929</a><a href="mailto:hallo@unmisso.com">hallo@unmisso.com</a></div>
-<div><h2>Bedrijf</h2><p>KvK 82825963</p></div>
+<div class="top">
+<div><div class="logo"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="#FF5630"></rect><path d="M16.5 23.25 H30.5 V56.25 a12.5 12.5 0 0 0 25 0 V44.25 H41.5 L62.5 17.25 L83.5 44.25 H69.5 V56.25 a26.5 26.5 0 0 1 -53 0 Z" fill="#FFFFFF"></path></svg><span>unmisso</span></div><p>Gemiste oproep? Toch een klant.</p></div>
+<a class="trial" href="https://wa.me/31625324929?text=Hoi%20Unmisso%2C%20ik%20wil%20Unmisso%2014%20dagen%20gratis%20proberen.%0A%0ABedrijfsnaam%3A%20%0AE-mailadres%3A%20%0A06-nummer%20waarop%20klanten%20bellen%3A%20%0AProvider%20%28bijvoorbeeld%20KPN%2C%20Odido%20of%20Vodafone%29%3A%20">14 dagen gratis proberen</a>
 </div>
-<nav class="audiences" id="voor-wie" aria-labelledby="footer-audiences"><h2 id="footer-audiences">Unmisso voor</h2></nav>
+<div class="columns" id="voor-wie">
+<nav aria-labelledby="footer-unmisso"><h2 id="footer-unmisso">Unmisso</h2><a href="#uitleg">Zo werkt het</a><a href="#prijs">Prijs</a><a href="#vragen">Veelgestelde vragen</a></nav>
+<div id="footer-contact"><h2>Contact</h2><a href="https://wa.me/31625324929?text=Hoi%20Unmisso%2C%20ik%20wil%20graag%20meer%20weten.">WhatsApp 06&nbsp;25324929</a><a href="mailto:hallo@unmisso.com">hallo@unmisso.com</a></div>
+</div>
 <div class="base">
-<div class="logo"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="#FF5630"></rect><path d="M16.5 23.25 H30.5 V56.25 a12.5 12.5 0 0 0 25 0 V44.25 H41.5 L62.5 17.25 L83.5 44.25 H69.5 V56.25 a26.5 26.5 0 0 1 -53 0 Z" fill="#FFFFFF"></path></svg><span>unmisso</span></div>
 <nav aria-label="Voorwaarden en status"><a href="/voorwaarden">Voorwaarden</a><a href="/privacy">Privacy</a><a href="/status">Statuspage</a></nav>
-<p>Unmisso is een handelsnaam van Verhees Ventures B.V. WhatsApp is een merk van WhatsApp LLC. Unmisso is er niet aan verbonden.</p>
+<p>KvK 82825963</p>
+<p class="small">Unmisso is een handelsnaam van Verhees Ventures B.V. WhatsApp is een merk van WhatsApp LLC. Unmisso is er niet aan verbonden.</p>
 </div>
 </footer>
 </div>

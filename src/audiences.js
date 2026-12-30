@@ -6,6 +6,7 @@
  * A new audience needs only a new entry here. The order is the order of the
  * links in the footer. Every text is plain text, without < or &.
  *
+ * - group: the heading of its column in the footer
  * - plural: used in the title, the headings and the links ("voor loodgieters")
  * - description: for search engines and shared links
  * - heading: two lines
@@ -23,6 +24,7 @@
  */
 export const AUDIENCES = {
   loodgieter: {
+    group: 'Bouw en installatie',
     plural: 'loodgieters',
     description: 'Handen vol en de telefoon gaat? Je beller krijgt meteen een sms en appt je de klus. Met voorbeelden voor je voicemail en WhatsApp.',
     heading: ['Onder de gootsteen?', 'Toch een klus.'],
@@ -40,6 +42,7 @@ export const AUDIENCES = {
     autoReply: 'Bedankt voor je bericht. Ik ben nu bij een klant. Stuur alvast een foto van het probleem en je adres. Bij een lekkage: draai de hoofdkraan dicht.',
   },
   elektricien: {
+    group: 'Bouw en installatie',
     plural: 'elektriciens',
     description: 'In de meterkast en de telefoon gaat? Je beller krijgt meteen een sms en appt je een foto. Met voorbeelden voor je voicemail en WhatsApp.',
     heading: ['In de meterkast?', 'Toch bereikbaar.'],
@@ -57,6 +60,7 @@ export const AUDIENCES = {
     autoReply: 'Bedankt voor je bericht. Ik ben aan het werk. Heb je een storing? Stuur een foto van je groepenkast en schrijf erbij wat er niet werkt. Dan weet ik wat ik moet meenemen.',
   },
   timmerman: {
+    group: 'Bouw en installatie',
     plural: 'timmerlieden en klusbedrijven',
     description: 'Staat de zaag aan als de telefoon gaat? Je beller krijgt meteen een sms en appt je de klus. Met voorbeelden voor je voicemail en WhatsApp.',
     heading: ['Zaag aan, telefoon uit?', 'Toch de klus.'],
@@ -74,6 +78,7 @@ export const AUDIENCES = {
     autoReply: 'Bedankt voor je bericht. Wil je een prijs? Stuur dan een paar foto’s, de maten en wanneer het klaar moet zijn. Ik reageer vanavond.',
   },
   schilder: {
+    group: 'Bouw en installatie',
     plural: 'schilders',
     description: 'Op de steiger met een kwast in je hand? Je beller krijgt meteen een sms en appt je. Met voorbeelden voor je voicemail en WhatsApp.',
     heading: ['Kwast in je hand?', 'Toch de opdracht.'],
@@ -91,6 +96,7 @@ export const AUDIENCES = {
     autoReply: 'Bedankt voor je bericht. Voor een eerste prijs heb ik dit nodig: binnen of buiten, foto’s van het houtwerk en de plaats. Na vijven kijk ik ernaar.',
   },
   vloerenlegger: {
+    group: 'Bouw en installatie',
     plural: 'vloerenleggers en tegelzetters',
     description: 'Op je knieën met lijm aan je handen? Je beller krijgt meteen een sms en appt je de maten. Met voorbeelden voor je voicemail en WhatsApp.',
     heading: ['Lijm aan je handen?', 'Toch een klant.'],
@@ -108,6 +114,7 @@ export const AUDIENCES = {
     autoReply: 'Bedankt voor je bericht. Stuur alvast het aantal vierkante meters, een foto van de vloer die er nu ligt en de vloer of tegel die je mooi vindt. Dan krijg je snel een prijs.',
   },
   hovenier: {
+    group: 'Rond het huis',
     plural: 'hoveniers',
     description: 'Hoor je de telefoon niet door de bosmaaier? Je beller krijgt meteen een sms en appt je. Met voorbeelden voor je voicemail en WhatsApp.',
     heading: ['Bosmaaier aan?', 'Toch een nieuwe tuin.'],
@@ -125,6 +132,7 @@ export const AUDIENCES = {
     autoReply: 'Bedankt voor je bericht. Stuur een paar foto’s van je tuin en vertel of je onderhoud wilt of een nieuwe aanleg. Als het regent, reageer ik sneller.',
   },
   stratenmaker: {
+    group: 'Rond het huis',
     plural: 'stratenmakers',
     description: 'Trilplaat aan en de telefoon gaat? Je beller krijgt meteen een sms en appt je de oprit. Met voorbeelden voor je voicemail en WhatsApp.',
     heading: ['Trilplaat aan?', 'Toch de volgende oprit.'],
@@ -142,6 +150,7 @@ export const AUDIENCES = {
     autoReply: 'Bedankt voor je bericht. Stuur een foto, de lengte en breedte, en of je de stenen al hebt. Dan weet ik of ik ook zand en afvoer moet meerekenen.',
   },
   glazenwasser: {
+    group: 'Rond het huis',
     plural: 'glazenwassers',
     description: 'Op de ladder en de telefoon gaat? Je beller krijgt meteen een sms en appt je het adres. Met voorbeelden voor je voicemail en WhatsApp.',
     heading: ['Op de ladder?', 'Toch een vast adres erbij.'],
@@ -159,6 +168,7 @@ export const AUDIENCES = {
     autoReply: 'Bedankt voor je bericht. Geef je straat en huisnummer door en of je ook de achterkant wilt. Dan zeg ik wanneer ik bij je in de wijk ben en wat het kost.',
   },
   verhuizer: {
+    group: 'Rond het huis',
     plural: 'verhuizers',
     description: 'Een kast in je handen en de telefoon gaat? Je beller krijgt meteen een sms en appt je. Met voorbeelden voor je voicemail en WhatsApp.',
     heading: ['Kast in je handen?', 'Toch de volgende verhuizing.'],
@@ -176,6 +186,7 @@ export const AUDIENCES = {
     autoReply: 'Bedankt voor je bericht. Voor een prijs wil ik graag weten: de datum, beide adressen, de verdieping en of er een lift is. Een filmpje van je kamers helpt ook.',
   },
   schoonheidssalon: {
+    group: 'Verzorging en sport',
     plural: 'schoonheidssalons',
     description: 'Midden in een behandeling en de telefoon gaat? Je beller krijgt meteen een sms en appt je. Met voorbeelden voor je voicemail en WhatsApp.',
     heading: ['Midden in een behandeling?', 'Toch een afspraak.'],
@@ -193,6 +204,7 @@ export const AUDIENCES = {
     autoReply: 'Hoi, wat leuk dat je appt! Ik ben nu met een klant bezig. Laat weten welke behandeling je wilt en welke dagen je kunt, dan stuur ik je een paar tijden.',
   },
   masseur: {
+    group: 'Verzorging en sport',
     plural: 'masseurs',
     description: 'Telefoon tijdens een massage? Laat hem stil. Je beller krijgt meteen een sms en appt je. Met voorbeelden voor je voicemail en WhatsApp.',
     heading: ['Telefoon stil?', 'Toch een volle agenda.'],
@@ -210,6 +222,7 @@ export const AUDIENCES = {
     autoReply: 'Dank je wel voor je bericht. Ik ben waarschijnlijk aan het masseren. Welke dag en welk dagdeel komen jou uit, en wil je een half uur of een uur? Ik antwoord na mijn afspraak.',
   },
   hondentrimmer: {
+    group: 'Verzorging en sport',
     plural: 'hondentrimmers',
     description: 'Natte hond op tafel en de telefoon gaat? Je beller krijgt meteen een sms en appt je. Met voorbeelden voor je voicemail en WhatsApp.',
     heading: ['Natte hond op tafel?', 'Toch een nieuwe klant.'],
@@ -227,6 +240,7 @@ export const AUDIENCES = {
     autoReply: 'Bedankt voor je bericht. Welk ras is je hond, hoe oud is hij en wanneer is hij voor het laatst getrimd? Een foto van de vacht helpt. Dan weet ik hoeveel tijd ik moet plannen.',
   },
   'personal-trainer': {
+    group: 'Verzorging en sport',
     plural: 'personal trainers',
     description: 'Midden in een training en de telefoon gaat? Je beller krijgt meteen een sms en appt je. Met voorbeelden voor je voicemail en WhatsApp.',
     heading: ['Nog tien herhalingen?', 'Toch een intake.'],
@@ -244,6 +258,7 @@ export const AUDIENCES = {
     autoReply: 'Hoi, tof dat je appt! Ik ben nu aan het trainen. Vertel alvast hoe vaak je wilt trainen en of je liever ’s ochtends of ’s avonds komt. Dan plannen we een proefles.',
   },
   yogadocent: {
+    group: 'Verzorging en sport',
     plural: 'yoga- en pilatesdocenten',
     description: 'Telefoon uit tijdens de les? Je beller krijgt meteen een sms en appt je over een proefles. Met voorbeelden voor je voicemail en WhatsApp.',
     heading: ['Telefoon uit in de les?', 'Toch een proefles.'],
@@ -261,6 +276,7 @@ export const AUDIENCES = {
     autoReply: 'Dank je voor je bericht. Ik geef nu les. Wil je een proefles, laat dan weten of je beginner bent en welke avond je kunt. Ik stuur je daarna het rooster.',
   },
   leefstijlcoach: {
+    group: 'Verzorging en sport',
     plural: 'leefstijl- en voedingscoaches',
     description: 'In gesprek met een klant en de telefoon gaat? Je beller krijgt meteen een sms en appt je. Met voorbeelden voor je voicemail en WhatsApp.',
     heading: ['In gesprek?', 'Toch een kennismaking.'],
@@ -278,6 +294,7 @@ export const AUDIENCES = {
     autoReply: 'Bedankt voor je bericht. Ik ben nu in gesprek. Welke dagen komen jou uit voor een kennismaking? Persoonlijke zaken bespreken we graag dan.',
   },
   makelaar: {
+    group: 'En verder',
     plural: 'makelaars',
     description: 'In een bezichtiging en de telefoon gaat? Je beller krijgt meteen een sms en appt je. Met voorbeelden voor je voicemail en WhatsApp.',
     heading: ['In een bezichtiging?', 'Toch de verkoper.'],
@@ -295,6 +312,7 @@ export const AUDIENCES = {
     autoReply: 'Bedankt voor je bericht. Ik ben nu op pad. Gaat het om een bezichtiging, stuur dan het adres van de woning en twee tijden die je uitkomen. Wil je verkopen, dan bel ik je vandaag.',
   },
   fotograaf: {
+    group: 'En verder',
     plural: 'fotografen',
     description: 'Op een bruiloft en de telefoon gaat? Je beller krijgt meteen een sms en appt je de datum. Met voorbeelden voor je voicemail en WhatsApp.',
     heading: ['Midden in een shoot?', 'Toch de volgende boeking.'],
@@ -312,6 +330,7 @@ export const AUDIENCES = {
     autoReply: 'Wat leuk dat je appt! Ik ben op een shoot. Stuur me de datum, de plek en wat voor foto’s je zoekt. Dan laat ik weten of ik vrij ben en stuur ik voorbeelden mee.',
   },
   cateraar: {
+    group: 'En verder',
     plural: 'cateraars',
     description: 'In de keuken en de telefoon gaat? Je beller krijgt meteen een sms en appt je het feest. Met voorbeelden voor je voicemail en WhatsApp.',
     heading: ['Pannen op het vuur?', 'Toch het volgende feest.'],
@@ -329,6 +348,7 @@ export const AUDIENCES = {
     autoReply: 'Bedankt voor je bericht. We staan te koken. Geef alvast de datum, de plaats, het aantal gasten en eventuele allergieën door. Dan sturen we je een menu met prijs.',
   },
   slechthorend: {
+    group: 'En verder',
     plural: 'slechthorende ondernemers',
     description: 'Is bellen lastig? Je beller krijgt meteen een sms en appt je. Zo gaat het gesprek verder in tekst. Met voorbeelden voor voicemail en WhatsApp.',
     heading: ['Liever appen', 'dan bellen?'],
