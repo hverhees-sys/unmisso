@@ -24,7 +24,7 @@ const RULES = [
     principle: 'Secure by default',
     message: 'email address outside unmisso.com, may belong to a customer',
     pattern: /[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}\b/gi,
-    allow: (text) => /@(unmisso\.com|example\.com)$/i.test(text),
+    allow: (text) => /@((mail\.)?unmisso\.com|example\.com)$/i.test(text),
   },
   {
     principle: 'Nothing local',
