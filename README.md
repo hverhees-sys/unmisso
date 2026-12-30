@@ -29,7 +29,7 @@ The Unmisso website. Everything in the `public` folder goes live on https://unmi
 
 ## Sign-up and cancellation
 
-- `aanmelden.html` and `opzeggen.html` talk to the core (`core.unmisso.com`), which is in the private repository. `public/core.js` and `public/fields.js` hold what they share. Visitors see and type 06; the core stores 316.
+- `aanmelden.html` and `opzeggen.html` talk to the core (`core.unmisso.com`), which is in the private repository. `public/core.js` and `public/fields.js` hold what they share. `public/link.js` suggests a free link while someone fills in the form. Visitors see and type 06; the core stores 316.
 - `unmisso.com/aanmelden?via=jansen` remembers who referred the customer.
 - **Before it opens:** the core has to be connected to Moneybird and invoices have to match the terms in `voorwaarden.html`. Only then point **14 dagen gratis proberen** to `/aanmelden`.
 - **Offer:** 14 days free with at most 20 texts, then € 9,99 per month and € 0,49 per text, cancel monthly. The numbers are in `index.html` (price block, questions, sample chat), `voorwaarden.html` (articles 4 and 6) and `aanmelden.html`. Change them together with the core.

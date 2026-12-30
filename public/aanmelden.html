@@ -22,7 +22,7 @@ body{margin:0;-webkit-font-smoothing:antialiased}
 h1:focus{outline:none}
 [hidden]{display:none !important}
 a{color:#1C1310;text-decoration:none}a:hover{text-decoration:underline}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1C1310;outline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1C1310;outline-offset:3px}
 .page{max-width:680px;margin:0 auto;padding:36px 24px 112px;color:#1C1310;font:400 18px/1.55 Figtree,sans-serif}
 h1{margin:56px 0 16px;font-size:clamp(38px,6vw,60px);line-height:1.05;letter-spacing:-.035em}
 h2{margin:40px 0 12px;font-size:28px;line-height:1.2;letter-spacing:-.02em}
@@ -33,14 +33,12 @@ form{margin-top:32px}
 .field{margin-bottom:20px}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 16px}
 .field label{display:block;margin-bottom:8px;font-weight:700}
 .field small{display:block;margin-top:6px;font-size:16px;color:#5E4F4A}
-.field input{box-sizing:border-box;width:100%;height:56px;padding:0 16px;border:2px solid #1C1310;border-radius:14px;background:#FFF;color:#1C1310;font:500 18px Figtree,sans-serif}
-.field input[aria-invalid=true]{border-color:#C22E0C}.problem{margin:6px 0 0;color:#A82408;font-size:16px;font-weight:500}
-fieldset{margin:0 0 20px;padding:0;border:0}legend{margin-bottom:8px;padding:0;font-weight:700}
-.option,.terms{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
-.option{margin-bottom:10px;padding:16px;border:2px solid #D9CFCB;border-radius:16px}
-.option:has(:checked){border-color:#FF5630;background:#FFEFEA}
-.option input,.terms input{flex:none;width:22px;height:22px;margin:3px 0 0;accent-color:#1C1310}
-.option strong,.option span span{display:block}.option span span{color:#5E4F4A}
+.field input,.field select{box-sizing:border-box;width:100%;height:56px;padding:0 16px;border:2px solid #1C1310;border-radius:14px;background:#FFF;color:#1C1310;font:500 18px Figtree,sans-serif}
+.field [aria-invalid=true]{border-color:#C22E0C}.problem{margin:6px 0 0;color:#A82408;font-size:16px;font-weight:500}
+.link{display:flex;align-items:center;gap:8px;font-weight:500}.link input{flex:1;min-width:0}
+.suggestions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.suggestions button{min-height:44px;padding:0 16px;border:2px solid #1C1310;border-radius:14px;background:#FFF;color:#1C1310;font:500 16px Figtree,sans-serif;cursor:pointer}
+.terms{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.terms input{flex:none;width:22px;height:22px;margin:3px 0 0;accent-color:#1C1310}
 .terms{margin:24px 0}
 main>p:last-child{margin-top:24px}
 p a.cta{text-decoration:none}
@@ -58,11 +56,12 @@ p a.cta{text-decoration:none}
 <noscript><p class="error">Zet JavaScript aan om je aan te melden, of app ons.</p></noscript>
 
 <section id="step-form">
-<h1>Klant worden</h1>
+<h1>Probeer Unmisso 14 dagen gratis</h1>
 <p class="intro">Vul je gegevens in en keur de incasso goed. Daarna krijg je je 085-nummer en zet je Unmisso aan met één code.</p>
 <form id="form" novalidate>
-<div class="field"><label for="name">Bedrijfsnaam</label><input id="name" name="name" type="text" autocomplete="organization" required maxlength="30" aria-describedby="name-hint"><small id="name-hint">Zo sta je in de sms aan je bellers. Maximaal 30 tekens.</small></div>
+<div class="field"><label for="name">Bedrijfsnaam</label><input id="name" name="name" type="text" autocomplete="organization" required maxlength="25" aria-describedby="name-hint"><small id="name-hint">Zo sta je in de sms aan je bellers. Maximaal 25 tekens.</small></div>
 <div class="field"><label for="phone">Zakelijk 06-nummer</label><input id="phone" name="phone" type="tel" autocomplete="tel" required inputmode="tel" aria-describedby="phone-hint"><small id="phone-hint">Het nummer waarop klanten je bellen en waarop je WhatsApp gebruikt.</small></div>
+<div class="field"><label for="provider">Provider van dit nummer</label><select id="provider" name="provider" required><option value="">Kies je provider</option><option>KPN</option><option>Vodafone</option><option>Odido</option><option>Ben</option><option>Budget Mobiel</option><option>hollandsnieuwe</option><option>Lebara</option><option>Lyca Mobile</option><option>Simpel</option><option>Simyo</option><option>Youfone</option><option>50+ Mobiel</option><option value="Anders">Andere provider</option></select></div>
 <div class="pair">
 <div class="field"><label for="firstname">Voornaam</label><input id="firstname" name="firstname" type="text" autocomplete="given-name" required maxlength="40"></div>
 <div class="field"><label for="lastname">Achternaam</label><input id="lastname" name="lastname" type="text" autocomplete="family-name" required maxlength="60"></div>
@@ -73,12 +72,9 @@ p a.cta{text-decoration:none}
 <div class="field"><label for="zipcode">Postcode</label><input id="zipcode" name="zipcode" type="text" autocomplete="postal-code" required maxlength="7"></div>
 <div class="field"><label for="city">Plaats</label><input id="city" name="city" type="text" autocomplete="address-level2" required maxlength="60"></div>
 </div>
-<fieldset>
-<legend>Kies je abonnement</legend>
-<label class="option"><input type="radio" name="plan" value="six_months" checked><span><strong>Zonder setup fee</strong><span>6 maanden vast, daarna elke maand opzegbaar</span></span></label>
-<label class="option"><input type="radio" name="plan" value="setup_fee"><span><strong>Met setup fee, € 19,99 eenmalig</strong><span>Elke maand opzegbaar</span></span></label>
-</fieldset>
-<p>Je betaalt <strong>€ 9,99 per maand</strong> en <strong>€ 0,49 per verstuurde sms</strong>, excl. btw.</p>
+<div class="field"><label for="slug">Jouw link</label><div class="link"><span>unmisso.com/</span><input id="slug" name="slug" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required maxlength="18" aria-describedby="slug-hint"></div><small id="slug-hint" aria-live="polite">Staat in de sms en opent jouw WhatsApp.</small><div class="suggestions" id="suggestions" hidden></div></div>
+<div class="card"><p id="offer"><strong>14 dagen gratis</strong>, met 20 sms'jes. Daarna betaal je <strong>€ 9,99 per maand</strong> en <strong>€ 0,49 per verstuurde sms</strong>, excl. btw. Dat gaat vanzelf in. Je kunt elke maand opzeggen.</p></div>
+<label class="terms"><input type="checkbox" name="no_prepaid" required><span>Mijn 06-nummer is een abonnement, geen prepaid. Met prepaid kun je vaak niet doorschakelen.</span></label>
 <label class="terms"><input type="checkbox" name="terms" required><span>Ik gebruik dit nummer zakelijk en ga akkoord met de <a href="/voorwaarden" target="_blank">algemene voorwaarden</a> en de <a href="/privacy" target="_blank">privacyverklaring</a>.</span></label>
 <button class="cta" id="submit">Verder naar de incasso</button>
 <p class="error" id="error" role="alert" hidden></p>
@@ -87,7 +83,7 @@ p a.cta{text-decoration:none}
 
 <section id="step-payment" hidden>
 <h1 tabindex="-1">Keur de incasso goed</h1>
-<p class="intro">Je betaalt 15 cent. Daarmee geef je toestemming om de maandfactuur af te schrijven.</p>
+<p class="intro">Je betaalt 15 cent. Daarmee geef je toestemming om de maandfactuur af te schrijven. <span id="first">De eerste komt pas na je 14 gratis dagen. Zeg je eerder op, dan krijg je geen factuur.</span></p>
 <p><a class="cta" id="pay" target="_blank" rel="noopener">Betaal 15 cent</a></p>
 <p id="waiting" role="status">Kom daarna terug naar deze pagina. We zien vanzelf dat het gelukt is.</p>
 </section>
@@ -99,7 +95,7 @@ p a.cta{text-decoration:none}
 
 <section id="step-done" hidden>
 <h1 tabindex="-1">Welkom bij Unmisso</h1>
-<div class="card"><p>Jouw 085-nummer</p><p class="number" id="number"></p></div>
+<div class="card"><p>Jouw 085-nummer</p><p class="number" id="number"></p><p id="link"></p></div>
 <p>Zet Unmisso nu aan met één code op je telefoon.</p>
 <p><a class="cta" id="setup">Zet Unmisso aan</a></p>
 </section>
