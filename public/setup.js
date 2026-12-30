@@ -18,7 +18,9 @@ function update() {
     const target = document.createElement(number ? 'span' : 'i');
     target.textContent = number ? `0${number}` : '085-nummer';
     code.replaceChildren(before, target, after);
-    code.closest('li').querySelector('.copy').disabled = !number;
+    // The code in the drawn phone has no copy button.
+    const button = code.closest('li')?.querySelector('.copy');
+    if (button) button.disabled = !number;
   }
   const digits = input.value.replace(/\D/g, '');
   if (number) message.textContent = 'Je code staat klaar.';
@@ -46,6 +48,13 @@ for (const button of document.querySelectorAll('.copy')) {
     setTimeout(() => { button.textContent = 'Kopieer'; }, 2000);
   });
 }
+
+const pause = document.querySelector('.pause');
+pause.hidden = false;
+pause.addEventListener('click', () => {
+  const paused = pause.closest('.demo').classList.toggle('paused');
+  pause.textContent = paused ? 'Speel af' : 'Pauzeer';
+});
 
 input.addEventListener('input', update);
 addEventListener('hashchange', fillFromLink);

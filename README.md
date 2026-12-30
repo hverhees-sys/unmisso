@@ -21,9 +21,9 @@ The Unmisso website. Everything in the `public` folder goes live on https://unmi
 
 - **Direct starten** (three links) opens WhatsApp to the Unmisso business number, with lines for company name, email address, phone number and provider.
 - **App ons** and **Stuur ons een appje** open the same chat with a short question.
-- **Vraag? App ons** is the button at the bottom right of every page, except the setup page. On the home page it appears after scrolling down (`site.js`). It is a plain link, not a chatbot. A new public page needs the same `.chat` link and style.
+- **Vraag? App ons** is the button at the bottom right of every page, except the setup page. On the home page it appears after scrolling past the orange block (`site.js`). It is a plain link, not a chatbot. A new public page needs the same `.chat` link and style.
 - The number is in the `wa.me` links on every page, in the visible text of `index.html`, `voorwaarden.html` and `privacy.html`, and in `scripts/check.mjs` as the only real mobile number that may be public. If it changes, change it everywhere.
-- The email address stays in the footer and in `privacy.html`, for people without WhatsApp and because Dutch law (article 3:15d BW) names an email address among the contact details.
+- The email address stays in the footer and in `privacy.html`, for people without WhatsApp and because Dutch law (article 3:15d BW) names an email address among the contact details. For the same reason the company address stays in `privacy.html` and `voorwaarden.html`; the footer only shows the KvK number.
 - The site stores nothing. When a real form is added, also update `privacy.html` and the `Content-Security-Policy` line in `public/_headers`.
 - The design of the real sign-up steps (number, company, switching on, test call, payment) is on the Claude canvas "Unmisso website".
 
@@ -38,6 +38,7 @@ The Unmisso website. Everything in the `public` folder goes live on https://unmi
 `unmisso.com/instellen` explains how a customer turns on Unmisso. The home page does not link to it and search engines skip it (`noindex`).
 
 - Send each customer a personal link with their own 085 number after the `#`: `unmisso.com/instellen#0851234567`. The codes are then ready to copy (`setup.js`). The part after `#` never reaches the server.
+- Step 2 shows a drawn phone that copies, pastes and calls the code. It is HTML and CSS in the page, not a video, so it shows the customer's own number.
 - Only the code for no answer (61) is needed. Busy (67) and no coverage (62) are recommended but optional.
 - The codes use the number with a `0`, because the plus sign confused people. Mobile networks accept that format from any location ([3GPP TS 22.082](https://www.3gpp.org/DynaReport/22082.htm)).
 - The page names no providers and assumes the standard codes work everywhere (Haske, 29 December 2026). If a customer gets an error, [KPN](https://www.kpn.com/service/ugs/doorschakelen-mobiel) and [Simyo](https://www.simyo.nl/klantenservice/vragen/hoe-werkt-doorschakelen-2490) list a 4G/5G version: `*61*0851234567`, without `#` at the end.
@@ -45,10 +46,11 @@ The Unmisso website. Everything in the `public` folder goes live on https://unmi
 
 ## Status page
 
-`unmisso.com/status` shows whether Unmisso works. The questions on the home page link to it. `src/status.js` fills it in on every visit; there is nothing to maintain by hand.
+`unmisso.com/status` shows whether Unmisso works. A small link in the footer of the home page points to it. `src/status.js` fills it in on every visit; there is nothing to maintain by hand.
 
 - **Calls** and **texts** come from [status.cm.com](https://status.cm.com), and **invoices** from [status.moneybird.com](https://status.moneybird.com), only the parts we use. If one of them renames a part, the page shows "Onbekend"; then change the name in `status.js`.
 - **Links** are tested directly against our own database. That is why the Cloudflare status page is not used: it reports trouble all over the world that our customers mostly do not notice.
+- **Texts:** when all is well they are in `status.html`; what customers read during trouble is at the top of `status.js`.
 - The page runs on Cloudflare too, so it is unreachable if Cloudflare itself is down.
 
 ## Domain and email
@@ -66,5 +68,6 @@ The Unmisso website. Everything in the `public` folder goes live on https://unmi
 
 ## Good to know
 
+- Blocks on the home page slide into place while scrolling (scroll reveal). Give a new block `class="reveal"` to join in; `site.js` does the rest. Visitors who turned off motion on their device see a still page.
 - The site loads nothing from outside: no external fonts, no trackers, no cookies.
 - The fonts are Figtree and Instrument Sans (SIL Open Font License, see `public/fonts/OFL.txt`).
