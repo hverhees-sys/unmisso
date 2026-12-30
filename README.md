@@ -68,5 +68,6 @@ The Unmisso website. Everything in the `public` folder goes live on https://unmi
 
 ## Good to know
 
+- Blocks on the home page slide into place while scrolling (scroll reveal). Give a new block `class="reveal"` to join in; `site.js` does the rest. Visitors who turned off motion on their device see a still page.
 - The site loads nothing from outside: no external fonts, no trackers, no cookies.
 - The fonts are Figtree and Instrument Sans (SIL Open Font License, see `public/fonts/OFL.txt`).
