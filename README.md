@@ -54,6 +54,14 @@ The Unmisso website. Everything in the `public` folder goes live on https://unmi
 - **Texts:** when all is well they are in `status.html`; what customers read during trouble is at the top of `status.js`.
 - The page runs on Cloudflare too, so it is unreachable if Cloudflare itself is down.
 
+## Pages per audience
+
+`unmisso.com/voor/loodgieter` is the home page with its own heading, examples and first question. The texts are in `src/audiences.js`; `src/audience-page.js` puts them in place on every visit.
+
+- **New audience:** add an entry to `audiences.js`. The page and its line in the sitemap follow by themselves.
+- **Offer, price and design** come from `index.html`, so change them there only. Texts that differ per audience carry a `data-text` attribute in that file.
+- The prepared WhatsApp message says who the visitor is ("ik ben loodgieter"), so we see which page brings customers. It is left out for slechthorende ondernemers, because that is personal.
+
 ## Domain and email
 
 - unmisso.com is the main domain. www.unmisso.com redirects to it. Both must be attached to the Worker in Cloudflare as a Custom Domain.
