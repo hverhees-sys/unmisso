@@ -1,4 +1,4 @@
-// Unmisso: the value calculator, the questions and the WhatsApp button.
+// Unmisso: the value calculator, the questions, the WhatsApp button and the scroll animation.
 const $ = (id) => document.getElementById(id);
 
 // What is a new customer worth? Of ten missed new callers, eight do not call again.
@@ -29,3 +29,20 @@ const toggleChat = () => chat.classList.toggle('waiting', header.getBoundingClie
 addEventListener('scroll', toggleChat, { passive: true });
 addEventListener('resize', toggleChat);
 toggleChat();
+
+// Blocks with class="reveal" slide into place when the visitor scrolls to them, one after the other.
+// Only blocks still below the screen are hidden, so nothing flashes and the page also works without this script.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.filter((entry) => entry.isIntersecting).forEach(({ target }, i) => {
+      target.style.transitionDelay = `${Math.min(i, 5) * 90}ms`;
+      target.classList.remove('below');
+      observer.unobserve(target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach((block) => {
+    if (block.getBoundingClientRect().top < innerHeight) return;
+    block.classList.add('below');
+    observer.observe(block);
+  });
+}
