@@ -63,7 +63,7 @@ export async function homePage(request, env, audience = null) {
   const headers = new Headers(page.headers);
   headers.delete('ETag'); // Belongs to the file, not to what we make of it.
   const rewriter = new HTMLRewriter()
-    .on('#footer-contact', { element: (el) => { el.before(footerColumns, { html: true }); } });
+    .on('#voor-wie', { element: (el) => { el.append(footerColumns, { html: true }); } });
   if (audience) fillIn(rewriter, audience);
   return rewriter.transform(new Response(page.body, { status: 200, headers }));
 }
