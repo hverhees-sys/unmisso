@@ -19,7 +19,7 @@ The Unmisso website. Everything in the `public` folder goes live on https://unmi
 
 ## Signing up temporarily goes by WhatsApp
 
-- **Direct starten** (three links) opens WhatsApp to the Unmisso business number, with lines for company name, email address, phone number and provider.
+- **14 dagen gratis proberen** (three links) opens WhatsApp to the Unmisso business number, with lines for company name, email address, phone number and provider.
 - **App ons** and **Stuur ons een appje** open the same chat with a short question.
 - **Vraag? App ons** is the button at the bottom right of every page, except the setup page. On the home page it appears after scrolling past the orange block (`site.js`). It is a plain link, not a chatbot. A new public page needs the same `.chat` link and style.
 - The number is in the `wa.me` links on every page, in the visible text of `index.html`, `voorwaarden.html` and `privacy.html`, and in `scripts/check.mjs` as the only real mobile number that may be public. If it changes, change it everywhere.
@@ -31,7 +31,8 @@ The Unmisso website. Everything in the `public` folder goes live on https://unmi
 
 - `aanmelden.html` and `opzeggen.html` talk to the core (`core.unmisso.com`), which is in the private repository. `public/core.js` and `public/fields.js` hold what they share. Visitors see and type 06; the core stores 316.
 - `unmisso.com/aanmelden?via=jansen` remembers who referred the customer.
-- **Before it opens:** the core has to be connected to Moneybird and invoices have to match the terms in `voorwaarden.html`. Only then point **Direct starten** to `/aanmelden`.
+- **Before it opens:** the core has to be connected to Moneybird and invoices have to match the terms in `voorwaarden.html`. Only then point **14 dagen gratis proberen** to `/aanmelden`.
+- **Offer:** 14 days free with at most 20 texts, then € 9,99 per month and € 0,49 per text, cancel monthly. The numbers are in `index.html` (price block, questions, sample chat), `voorwaarden.html` (articles 4 and 6) and `aanmelden.html`. Change them together with the core.
 
 ## Setup page
 
