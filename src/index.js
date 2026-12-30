@@ -1,16 +1,18 @@
 /**
  * Unmisso: the Worker behind unmisso.com.
  *
- * It does four things:
+ * It does five things:
  * 1. Redirects visitors of the www variant and other connected domains to
  *    https://unmisso.com, keeping the path. Visitors without a secure
  *    connection (http) go there too.
  * 2. Redirects the short link from the text message (unmisso.com/slug) to that
  *    business owner's WhatsApp.
  * 3. Fills in the status page (status.js).
- * 4. Leaves everything else to the files in the public folder.
+ * 4. Serves the pages per audience, unmisso.com/voor/... (audience-page.js).
+ * 5. Leaves everything else to the files in the public folder.
  */
 
+import { findAudience, homePage, sitemap } from './audience-page.js';
 import { statusPage } from './status.js';
 
 const MAIN_DOMAIN = 'unmisso.com';
@@ -53,6 +55,13 @@ export default {
     }
 
     if (url.pathname === '/status') return statusPage(request, env);
+    if (url.pathname === '/sitemap.xml') return sitemap(request, env);
+
+    if (url.pathname === '/') return homePage(request, env);
+    const audience = findAudience(url.pathname);
+    if (audience) return homePage(request, env, audience);
+    // The list of audiences is in the footer of the home page.
+    if (/^\/voor\/?$/.test(url.pathname)) return Response.redirect(new URL('/#voor-wie', url).href, 302);
 
     const link = await whatsappLink(url.pathname, env);
     if (link) {
